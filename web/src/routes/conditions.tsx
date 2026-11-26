@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 
 import { CodeChip, Section, SectionHeader } from '@/components/layout/primitives'
 import { StatusDot } from '@/components/layout/status-pill'
-import { DotPattern } from '@/components/magic/dot-pattern'
 import { Reveal } from '@/components/magic/reveal'
 import { Button } from '@/components/ui/button'
 import { IconTile } from '@/components/layout/icon-tile'
@@ -65,7 +64,7 @@ function LegendPanel() {
           )
         })}
       </ul>
-      <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-mono text-[0.6875rem] tracking-[0.04em] text-fg-3">
+      <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-mono text-[0.75rem] tracking-[0.04em] text-fg-3">
         <StatusDot status={status} />
         {live && model
           ? `Descriptions from model ${middleTruncate(model.version, 24)}`
@@ -100,7 +99,7 @@ export default function ConditionsRoute() {
     <>
       <PageHero
         eyebrow="7 lesion types · HAM10000"
-        title="Seven skin lesion types, in plain words."
+        title="Seven skin lesion types, in plain words"
         description="Every photo is ranked against these seven types from the HAM10000 research dataset. They are grouped by what matters most: whether it is cancer. Each type shows real dermoscopy examples with the diagnosis the archive confirmed."
         aside={<LegendPanel />}
       >
@@ -114,13 +113,13 @@ export default function ConditionsRoute() {
         </div>
       </PageHero>
 
-      <Section id="types" aria-label="Lesion types by group">
+      <Section className="py-20 sm:py-24 lg:py-32" id="types" aria-label="Lesion types by group">
         <div className="flex flex-col gap-20 lg:gap-28">
           {GROUPS.map((group) => (
             <ConditionGroup key={group.id} group={group} entries={entries} activeTop={activeTop} />
           ))}
         </div>
-        <p className="mt-14 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-6 text-xs leading-relaxed text-fg-3">
+        <p className="mt-14 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-6 text-[0.8125rem] leading-relaxed text-fg-3">
           <ImageIcon className="size-3.5 shrink-0" aria-hidden="true" />
           <span>
             Example images: ISIC Archive, {IMAGE_LICENCES}. They show the archive’s confirmed diagnosis, never a model
@@ -135,13 +134,7 @@ export default function ConditionsRoute() {
         </p>
       </Section>
 
-      <Section id="abcde" aria-labelledby="abcde-title" bordered className="overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-80">
-          <DotPattern
-            className="text-line-strong/70 [mask-image:radial-gradient(ellipse_60%_80%_at_50%_0%,black_10%,transparent_70%)]"
-            fade={false}
-          />
-        </div>
+      <Section id="abcde" aria-labelledby="abcde-title" bordered className="py-20 sm:py-24 lg:py-32 overflow-hidden">
         <div className="relative flex flex-col gap-10">
           <SectionHeader
             eyebrow="Warning signs"
@@ -155,7 +148,7 @@ export default function ConditionsRoute() {
         </div>
       </Section>
 
-      <Section aria-labelledby="doctor-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="doctor-title" bordered>
         <div className="flex flex-col gap-10">
           <SectionHeader
             eyebrow="Next steps"
@@ -163,8 +156,8 @@ export default function ConditionsRoute() {
             titleId="doctor-title"
             description="Whatever a model says. A checked spot that turns out to be harmless is a good outcome, not a wasted visit."
           />
-          <Reveal className="grid gap-4 lg:grid-cols-2">
-            <div className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6">
+          <Reveal className="grid gap-6 lg:grid-cols-2">
+            <div className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-7 shadow-xs sm:p-8">
               <div className="flex items-center gap-3">
                 <IconTile icon={CalendarClock} />
                 <h3 className="text-h3 text-fg">Book an appointment if a spot</h3>
@@ -178,7 +171,7 @@ export default function ConditionsRoute() {
                 ))}
               </ul>
             </div>
-            <div className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6">
+            <div className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-7 shadow-xs sm:p-8">
               <div className="flex items-center gap-3">
                 <IconTile icon={ClipboardList} />
                 <h3 className="text-h3 text-fg">Whatever Dermsight says</h3>
@@ -194,11 +187,7 @@ export default function ConditionsRoute() {
             </div>
           </Reveal>
 
-          <Reveal className="relative isolate overflow-hidden rounded-2xl border border-line bg-surface px-6 py-10 sm:px-10">
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-24 left-1/2 -z-10 h-56 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-glow blur-3xl"
-            />
+          <Reveal className="rounded-2xl border border-line bg-surface px-6 py-10 shadow-xs sm:px-10 dark:shadow-[inset_0_1px_0_0_var(--highlight)]">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
                 <h3 className="text-h3 text-fg">Have a photo of a spot?</h3>
