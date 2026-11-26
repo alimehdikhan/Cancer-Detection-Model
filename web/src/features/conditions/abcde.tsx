@@ -96,12 +96,12 @@ export const ABCDE = [
 /** The five ABCDE warning signs as illustrated cards. */
 export function AbcdeGrid() {
   return (
-    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" aria-label="The ABCDE warning signs">
+    <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5" aria-label="The ABCDE warning signs">
       {ABCDE.map((item, index) => (
         <SpotlightCard
           as="li"
           key={item.letter}
-          className={cn('flex flex-col gap-5 p-5', index === ABCDE.length - 1 && 'sm:col-span-2 lg:col-span-1')}
+          className={cn('flex flex-col gap-5 p-6', index === ABCDE.length - 1 && 'sm:col-span-2 lg:col-span-1')}
         >
           <div className="relative flex h-24 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-surface-2/60">
             <svg viewBox="0 0 72 60" className="h-16 w-auto overflow-visible text-fg-2" aria-hidden="true">
@@ -109,7 +109,7 @@ export function AbcdeGrid() {
             </svg>
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-2xl leading-none font-semibold text-brand" aria-hidden="true">
+            <span className="font-serif text-[2rem] leading-none font-[420] text-brand" aria-hidden="true">
               {item.letter}
             </span>
             <h3 className="text-h3 text-fg">{item.term}</h3>
