@@ -15,8 +15,14 @@ const brandHtml = (): Plugin => ({
     html.replaceAll('%BRAND_NAME%', BRAND.name).replaceAll('%BRAND_DESCRIPTION%', BRAND.description),
 })
 
-// Preload the two latin font files the first viewport uses, so text doesn't swap faces late.
-const PRELOAD_FONTS = [/geist-latin-wght-normal-[\w-]+\.woff2$/, /geist-mono-latin-wght-normal-[\w-]+\.woff2$/]
+// Preload the latin font files the first viewport uses, so text doesn't swap faces late: the
+// Newsreader display serif (the hero headline), Inter and Geist Mono.
+// Apple devices render the system San Francisco font; the preloaded Inter is what everyone else sees.
+const PRELOAD_FONTS = [
+  /newsreader-latin-opsz-normal-[\w-]+\.woff2$/,
+  /inter-latin-wght-normal-[\w-]+\.woff2$/,
+  /geist-mono-latin-wght-normal-[\w-]+\.woff2$/,
+]
 
 const preloadFonts = (): Plugin => ({
   name: 'preload-fonts',
