@@ -43,55 +43,55 @@ export function PrivacySection() {
   const truth = image ? groundTruth(image) : null
 
   return (
-    <Section aria-labelledby="privacy-title" bordered>
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-        <Reveal className="flex flex-col gap-4 lg:col-span-5">
+    <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="privacy-title" bordered>
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+        <Reveal className="flex flex-col gap-5 lg:col-span-5">
           {image ? (
-            <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-surface">
-              <div className="relative aspect-[4/3] bg-viewer">
+            <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-surface shadow-xs">
+              <div className="relative aspect-[4/3] overflow-hidden bg-viewer after:pointer-events-none after:absolute after:inset-0 after:ring-1 after:ring-black/5 after:ring-inset dark:after:ring-white/10">
                 <ExamplePicture image={image} sizes="(min-width: 1024px) 440px, calc(100vw - 32px)" className="absolute inset-0" />
                 <ViewfinderCorners />
-                <span className="absolute top-3 left-3 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[0.6875rem] tracking-[0.06em] text-white/90 uppercase">
+                <span className="absolute top-3 left-3 rounded-md bg-black/55 px-2 py-1 font-mono text-[0.75rem] leading-none text-white/90 backdrop-blur-md">
                   {image.kind === 'photo' ? 'Photo' : 'Dermoscopy'}
                 </span>
               </div>
-              <figcaption className="border-t border-line px-4 py-3 text-xs leading-relaxed text-fg-3">
+              <figcaption className="border-t border-line px-5 py-4 text-[0.8125rem] leading-[1.45] tracking-[0.005em] text-fg-3">
                 {truth ? <span className="block text-fg-2">{truth}</span> : null}
                 <span className="block">{sourceLine(image)}</span>
               </figcaption>
             </figure>
           ) : null}
-          <dl className="divide-y divide-line rounded-xl border border-line bg-surface">
+          <dl className="divide-y divide-line rounded-2xl border border-line bg-surface shadow-xs">
             {FLOW.map(([term, value]) => (
-              <div key={term} className="flex flex-col gap-0.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                <dt className="text-sm text-fg-2">{term}</dt>
-                <dd className="font-mono text-[0.8125rem] text-fg">{value}</dd>
+              <div key={term} className="grid gap-0.5 px-5 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-baseline sm:gap-4">
+                <dt className="text-sm text-fg-3">{term}</dt>
+                <dd className="text-sm text-fg">{value}</dd>
               </div>
             ))}
           </dl>
         </Reveal>
 
-        <div className="flex flex-col gap-10 lg:col-span-7 lg:pt-2">
+        <div className="flex flex-col gap-12 lg:col-span-7 lg:pt-2">
           <Reveal>
             <SectionHeader
               eyebrow="Privacy and honesty"
-              title="Private by design. Honest about its limits."
+              title="Private by design, honest about its limits"
               titleId="privacy-title"
               description="A careful tool says what it does with your photo and what it cannot know. Here is both, in plain words."
             />
           </Reveal>
           <Reveal delay={80}>
-            <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
               {POINTS.map(({ icon, title, text }) => (
-                <li key={title} className="flex flex-col gap-3">
+                <li key={title} className="flex flex-col gap-3.5">
                   <IconTile icon={icon} />
                   <h3 className="text-h3 text-fg">{title}</h3>
-                  <p className="text-[0.9375rem] leading-relaxed text-fg-2">{text}</p>
+                  <p className="text-base leading-[1.5] text-pretty text-fg-2">{text}</p>
                 </li>
               ))}
             </ul>
           </Reveal>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-7">
             <Link
               to="/about#privacy"
               className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-fg-2 transition-colors hover:text-fg"
