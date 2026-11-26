@@ -43,15 +43,15 @@ export function EmptyState({
         aria-labelledby="paused-title"
         aria-describedby="paused-detail"
         className={cn(
-          'flex min-h-[20rem] flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-line-strong bg-surface-2/40 px-6 py-10 text-center sm:min-h-[23rem]',
+          'flex min-h-[20rem] flex-col items-center justify-center gap-5 rounded-[16px] border border-dashed border-line-strong bg-surface-2/40 px-6 py-12 text-center sm:min-h-[23rem]',
           className,
         )}
       >
-        <span className="inline-flex size-12 items-center justify-center rounded-xl bg-caution-soft text-caution-text">
+        <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-caution-soft text-caution-text">
           <Icon className="size-5" aria-hidden="true" />
         </span>
-        <div className="flex max-w-sm flex-col gap-1.5">
-          <p id="paused-title" className="text-base font-semibold text-fg">
+        <div className="flex max-w-md flex-col gap-2">
+          <p id="paused-title" className="font-serif text-[1.625rem] leading-tight font-[420] tracking-[-0.012em] text-fg">
             Analysis is paused
           </p>
           <p id="paused-detail" className="text-sm leading-relaxed text-fg-2">
@@ -83,24 +83,24 @@ export function EmptyState({
         }}
         onKeyDown={onKeyDown}
         className={cn(
-          'group/drop relative flex min-h-[17rem] cursor-pointer flex-col items-center justify-center gap-5 overflow-hidden rounded-xl border border-dashed border-line-strong bg-surface-2/40 px-6 py-10 text-center transition-[border-color,background-color] duration-200 ease-out-quint sm:min-h-[20rem]',
-          'hover:border-fg-3 hover:bg-surface-2/80',
+          'group/drop relative flex min-h-[17rem] cursor-pointer flex-col items-center justify-center gap-6 overflow-hidden rounded-[12px] border border-dashed border-line-strong bg-surface-2/50 px-6 py-12 text-center transition-[border-color,background-color] duration-200 ease-snappy sm:min-h-[20rem] dark:bg-surface-2/30',
+          'hover:border-fg-3/50 hover:bg-surface-2',
           preparing && 'cursor-progress',
           className,
         )}
       >
         <span
           aria-hidden="true"
-          className="relative inline-flex size-14 items-center justify-center rounded-2xl border border-line bg-surface text-fg shadow-[0_1px_0_0_var(--color-line),0_10px_30px_-14px_var(--color-glow)] transition-transform duration-300 ease-out-quint group-hover/drop:-translate-y-0.5"
+          className="relative inline-flex size-14 items-center justify-center rounded-[14px] border border-line bg-surface text-fg-2 shadow-xs dark:shadow-[inset_0_1px_0_0_var(--highlight)]"
         >
           {preparing ? (
             <span className="size-5 animate-spin rounded-full border-2 border-line-strong border-t-brand" />
           ) : (
-            <ImageUp className="size-6" />
+            <ImageUp className="size-6" strokeWidth={1.5} />
           )}
         </span>
-        <div className="flex max-w-sm flex-col gap-1.5">
-          <p className="text-base font-semibold text-balance text-fg">
+        <div className="flex max-w-md flex-col gap-2">
+          <p className="font-serif text-[1.625rem] leading-tight font-[420] tracking-[-0.012em] text-balance text-fg">
             {preparing ? (
               'Preparing photo…'
             ) : (
@@ -115,11 +115,11 @@ export function EmptyState({
         <span
           aria-hidden="true"
           // Below lg the sticky action bar carries the same button, so the zone does not repeat it.
-          className={cn(buttonVariants({ size: 'sm' }), 'pointer-events-none max-lg:hidden', preparing && 'opacity-50')}
+          className={cn(buttonVariants(), 'pointer-events-none max-lg:hidden', preparing && 'opacity-50')}
         >
           Choose a photo
         </span>
-        <p id="dropzone-formats" className="font-mono text-[0.6875rem] tracking-[0.06em] text-fg-3 uppercase">
+        <p id="dropzone-formats" className="max-w-xs text-xs text-balance text-fg-3 sm:max-w-none">
           JPEG, PNG or WebP · resized in your browser · never stored
         </p>
       </div>
