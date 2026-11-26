@@ -43,12 +43,12 @@ export const LIMITATIONS: Limitation[] = [
 /** Hairline list of limitations with icon tiles. */
 export function LimitationList({ items = LIMITATIONS, className }: { items?: Limitation[]; className?: string }) {
   return (
-    <ul className={cn('divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface', className)}>
+    <ul className={cn('divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface', className)}>
       {items.map((item) => (
-        <li key={item.title} className="flex gap-4 p-5 sm:p-6">
+        <li key={item.title} className="flex gap-5 p-6 sm:p-7">
           <IconTile icon={item.icon} />
           <div className="min-w-0">
-            <h3 className="font-semibold tracking-[-0.012em] text-fg">{item.title}</h3>
+            <h3 className="font-medium tracking-[-0.012em] text-fg">{item.title}</h3>
             <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-pretty text-fg-2">{item.body}</p>
           </div>
         </li>
