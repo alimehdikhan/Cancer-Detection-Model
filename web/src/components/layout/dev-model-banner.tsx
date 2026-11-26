@@ -15,8 +15,13 @@ export function DevModelBanner() {
   if (status !== 'dev') return null
   return (
     <div role="note" className="border-b border-caution/30 bg-caution-soft text-caution-text">
-      <Container className={cn('flex items-start gap-2.5 py-2.5 text-sm sm:items-center', pathname === ANALYZE_PATH && 'max-w-[90rem]')}>
-        <TriangleAlert className="mt-0.5 size-4 shrink-0 sm:mt-0" aria-hidden="true" />
+      <Container
+        className={cn(
+          'flex items-start gap-2.5 py-2 text-[0.8125rem] leading-snug sm:items-center sm:py-2.5 sm:text-sm',
+          pathname === ANALYZE_PATH && 'max-w-[90rem]',
+        )}
+      >
+        <TriangleAlert className="mt-px size-4 shrink-0 sm:mt-0" aria-hidden="true" />
         <p>{DEV_MODEL_MESSAGE}</p>
       </Container>
     </div>
