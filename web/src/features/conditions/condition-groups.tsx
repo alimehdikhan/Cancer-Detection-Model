@@ -61,7 +61,7 @@ function ConditionCard({ entry, isYou, wide }: { entry: Entry; isYou: boolean; w
               />
             ))}
           </div>
-          {sharedCredit ? <p className="text-xs text-fg-3">{sharedCredit}</p> : null}
+          {sharedCredit ? <p className="text-[0.8125rem] text-fg-3">{sharedCredit}</p> : null}
         </div>
       ) : null}
       <div className="flex flex-wrap items-center gap-2">
@@ -93,7 +93,7 @@ export function ConditionGroup({
     <section aria-labelledby={titleId} className="grid gap-8 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-4">
         <div className="flex flex-col gap-3 lg:sticky lg:top-24">
-          <p className="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-fg-3 uppercase">
+          <p className="flex items-center gap-2 text-xs font-medium text-fg-3">
             <span className="flex -space-x-0.5" aria-hidden="true">
               {group.categories.map((category) => (
                 <span
@@ -108,14 +108,14 @@ export function ConditionGroup({
             {group.title}
           </h2>
           <p className="leading-relaxed text-pretty text-fg-2">{group.description}</p>
-          <p className="font-mono text-xs text-fg-3 tabular">
+          <p className="font-mono text-[0.75rem] text-fg-3 tabular">
             {members.length} {members.length === 1 ? 'type' : 'types'} ·{' '}
             {group.categories.map((category) => CATEGORY_LABEL[category]).join(' and ')}
           </p>
         </div>
       </div>
       <Reveal className="lg:col-span-8">
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-6 sm:grid-cols-2">
           {members.map((entry, index) => (
             <ConditionCard
               key={entry.code}
