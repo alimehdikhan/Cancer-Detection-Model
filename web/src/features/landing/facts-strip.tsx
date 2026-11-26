@@ -1,6 +1,8 @@
 import { Container } from '@/components/layout/primitives'
 import { Reveal } from '@/components/magic/reveal'
 
+import { FACTS_ID } from './anchors'
+
 /** Real, checkable facts only: the dataset, its size, the classes, calibration and privacy. */
 const FACTS = [
   { value: 'HAM10000', label: 'The research dataset it learned from' },
@@ -13,23 +15,16 @@ const FACTS = [
 /** A strip of facts directly under the hero. */
 export function FactsStrip() {
   return (
-    <section aria-label="Key facts" className="pb-20 lg:pb-28">
+    <section id={FACTS_ID} tabIndex={-1} aria-label="Key facts" className="pt-14 pb-20 outline-none sm:pb-24 lg:pt-20 lg:pb-32">
       <Container>
         <Reveal>
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-5">
-            {FACTS.map((fact, index) => (
-              <li
-                key={fact.value}
-                className={
-                  index === FACTS.length - 1
-                    ? 'col-span-2 flex flex-col gap-1.5 bg-surface p-5 sm:p-6 lg:col-span-1'
-                    : 'flex flex-col gap-1.5 bg-surface p-5 sm:p-6'
-                }
-              >
-                <p className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] text-fg tabular sm:text-2xl">
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
+            {FACTS.map((fact) => (
+              <li key={fact.value} className="flex flex-col gap-2">
+                <p className="font-serif text-[1.875rem] leading-none font-[420] tracking-[-0.015em] text-fg tabular sm:text-[2.125rem]">
                   {fact.value}
                 </p>
-                <p className="text-sm leading-snug text-fg-2">{fact.label}</p>
+                <p className="max-w-[16rem] text-sm text-pretty text-fg-2">{fact.label}</p>
               </li>
             ))}
           </ul>
