@@ -72,7 +72,7 @@ export function HistoryRail({ plates, activeFigure, onSelect, onClear, className
         ) : null}
       </div>
       {plates.length === 0 ? (
-        <div className="mt-3 flex flex-col items-center gap-2 rounded-xl border border-dashed border-line px-4 py-6 text-center">
+        <div className="mt-3 flex flex-col items-center gap-2 rounded-[12px] border border-dashed border-line-strong px-5 py-6 text-center">
           <History className="size-4 text-fg-3" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-fg-3">Photos you analyse appear here. Kept in this tab only.</p>
         </div>
@@ -96,7 +96,7 @@ export function HistoryRail({ plates, activeFigure, onSelect, onClear, className
                     <Thumb plate={plate} className={cn('size-10', active && 'border-brand')} />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className={cn('truncate text-sm', active ? 'font-medium text-fg' : 'text-fg-2')}>{what(plate)}</span>
-                      <span className="truncate font-mono text-[0.6875rem] tracking-[0.04em] text-fg-3 uppercase tabular">
+                      <span className="truncate font-mono text-[0.75rem] text-fg-3 tabular">
                         {detail(plate)}
                       </span>
                     </span>
