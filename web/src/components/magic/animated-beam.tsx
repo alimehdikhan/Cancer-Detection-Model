@@ -1,5 +1,4 @@
-import { type RefObject, useEffect, useId, useState } from 'react'
-import type * as React from 'react'
+import { type RefObject, useEffect, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -10,11 +9,11 @@ export interface AnimatedBeamProps {
   toRef: RefObject<HTMLElement | null>
   /** Bend of the curve in px (negative bends up). Default 0 (straight). */
   curvature?: number
-  /** Seconds per pulse. Default 3. */
+  /** Kept for callers; the connector no longer animates. */
   duration?: number
-  /** Delay in seconds. Default 0. */
+  /** Kept for callers; the connector no longer animates. */
   delay?: number
-  /** Run the light from `to` to `from`. Default false. */
+  /** Kept for callers; the connector no longer animates. */
   reverse?: boolean
   /** Horizontal / vertical offsets of the start and end points in px. */
   startXOffset?: number
@@ -31,25 +30,20 @@ interface Geometry {
 }
 
 /**
- * SVG connector between two elements with a dash of brand light running along it.
- * Geometry is measured with ResizeObserver; animation is static CSS (.beam-dash), and the
- * moving light is hidden under prefers-reduced-motion (the base line stays).
+ * Still, dashed SVG hairline between two elements, like a leader line in an atlas figure.
+ * Geometry is measured with ResizeObserver.
  */
 export function AnimatedBeam({
   containerRef,
   fromRef,
   toRef,
   curvature = 0,
-  duration = 3,
-  delay = 0,
-  reverse = false,
   startXOffset = 0,
   startYOffset = 0,
   endXOffset = 0,
   endYOffset = 0,
   className,
 }: AnimatedBeamProps) {
-  const id = useId()
   const [geometry, setGeometry] = useState<Geometry | null>(null)
 
   useEffect(() => {
@@ -81,7 +75,6 @@ export function AnimatedBeam({
   }, [containerRef, fromRef, toRef, curvature, startXOffset, startYOffset, endXOffset, endYOffset])
 
   if (!geometry) return null
-  const vars = { '--beam-duration': `${duration}s`, '--beam-delay': `${delay}s` } as React.CSSProperties
 
   return (
     <svg
@@ -92,23 +85,7 @@ export function AnimatedBeam({
       viewBox={`0 0 ${geometry.width} ${geometry.height}`}
       className={cn('pointer-events-none absolute top-0 left-0 overflow-visible', className)}
     >
-      <defs>
-        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0%" x2="100%" y1="0%" y2="0%">
-          <stop offset="0%" stopColor="var(--brand)" stopOpacity="0" />
-          <stop offset="50%" stopColor="var(--brand)" />
-          <stop offset="100%" stopColor="var(--brand)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={geometry.d} stroke="var(--line-strong)" strokeWidth={1.5} strokeLinecap="round" />
-      <path
-        d={geometry.d}
-        pathLength={100}
-        stroke="var(--brand)"
-        strokeWidth={2}
-        strokeLinecap="round"
-        className="beam-dash"
-        style={{ ...vars, animationDirection: reverse ? 'reverse' : 'normal' }}
-      />
+      <path d={geometry.d} stroke="var(--line-strong)" strokeWidth={1} strokeDasharray="3 4" strokeLinecap="round" />
     </svg>
   )
 }
