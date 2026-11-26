@@ -59,22 +59,22 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
 /** Frequently asked questions, answered plainly. */
 export function Faq() {
   return (
-    <Section aria-labelledby="faq-title" bordered>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="faq-title" bordered>
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <SectionHeader
             eyebrow="Questions"
-            title="Before you upload."
+            title="Before you upload"
             titleId="faq-title"
             description="What it is, what it isn't, and what happens to your photo."
           />
         </Reveal>
         <Reveal delay={80} className="lg:col-span-8">
-          <Accordion type="single" collapsible className="rounded-xl border border-line bg-surface px-5 sm:px-6">
+          <Accordion type="single" collapsible className="rounded-2xl border border-line bg-surface px-6 shadow-xs sm:px-8">
             {FAQ.map(({ q, a }, index) => (
               <AccordionItem key={q} value={`faq-${index}`}>
                 <AccordionTrigger>{q}</AccordionTrigger>
-                <AccordionContent className="max-w-prose leading-relaxed">{a}</AccordionContent>
+                <AccordionContent className="max-w-[38em] text-base leading-[1.5] text-pretty">{a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
