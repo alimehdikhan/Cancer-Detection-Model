@@ -31,8 +31,8 @@ export function SpecPanel() {
           <span className="size-2 rounded-full bg-line-strong" />
           <span className="size-2 rounded-full bg-line-strong" />
         </span>
-        <span className="truncate font-mono text-xs text-fg-3">GET /api/v1/model</span>
-        <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[0.6875rem] tracking-[0.06em] text-fg-2 uppercase">
+        <span className="truncate font-mono text-[0.75rem] text-fg-3">GET /api/v1/model</span>
+        <span className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-fg-2">
           <StatusDot status={status} />
           {statusLabel(status)}
         </span>
