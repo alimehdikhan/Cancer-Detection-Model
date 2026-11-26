@@ -1,11 +1,9 @@
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, Gauge, Info, Lock, UserRoundX } from 'lucide-react'
 import { useState } from 'react'
 import type * as React from 'react'
 import { Link } from 'react-router'
 
-import { CodeChip, Container, Eyebrow } from '@/components/layout/primitives'
-import { AnimatedGradientText } from '@/components/magic/animated-gradient-text'
-import { DotPattern } from '@/components/magic/dot-pattern'
+import { CodeChip, Container } from '@/components/layout/primitives'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useApp } from '@/hooks/app-context'
@@ -17,12 +15,12 @@ import { cn } from '@/lib/utils'
 import { scrollToSection, TYPES_ID } from './anchors'
 import { ExamplePicture, pickSrc, sourceLine, ViewfinderCorners } from './example-image'
 
-/** Rendered width of the hero image: about 7/12 of the 72rem container on desktop, full width on phones. */
-const HERO_SIZES = '(min-width: 1152px) 620px, (min-width: 1024px) 55vw, calc(100vw - 32px)'
+/** Rendered width of the hero image: about half the 72rem container on desktop, at most 36rem below it. */
+const HERO_SIZES = '(min-width: 1152px) 540px, (min-width: 1024px) 46vw, (min-width: 640px) 576px, calc(100vw - 32px)'
 
 const TICKS = Array.from({ length: 48 }, (_, index) => index)
 
-/** Decorative instrument ring over the image: a dial of ticks and one slowly turning arc. */
+/** A dermatoscope's measuring reticle over the image: a still dial of ticks in white hairlines. */
 function ScanRing() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -58,23 +56,6 @@ function ScanRing() {
             )
           })}
         </svg>
-        <svg
-          viewBox="0 0 200 200"
-          className="absolute inset-0 size-full overflow-visible motion-safe:animate-spin"
-          style={{ animationDuration: '24s' }}
-        >
-          <circle
-            cx="100"
-            cy="100"
-            r="99"
-            fill="none"
-            stroke="var(--brand)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            pathLength={100}
-            strokeDasharray="12 88"
-          />
-        </svg>
       </div>
     </div>
   )
@@ -89,21 +70,20 @@ function GroundTruthCard({ image }: { image: ExampleImage }) {
   return (
     <div
       className={cn(
-        'relative z-10 mx-3 -mt-12 rounded-xl border border-line-strong bg-surface p-4 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.45)] sm:mx-6 sm:-mt-14 sm:p-5',
-        'lg:absolute lg:-bottom-10 lg:-left-10 lg:mx-0 lg:mt-0 lg:w-[20rem]',
+        'relative z-10 mx-4 -mt-10 rounded-2xl border border-line-strong bg-surface/95 p-5 shadow-[0_32px_64px_-32px_rgb(0_0_0/0.45),0_2px_6px_-2px_rgb(0_0_0/0.08)] backdrop-blur-md sm:mx-8 sm:-mt-12',
+        'lg:absolute lg:-bottom-12 lg:-left-14 lg:mx-0 lg:mt-0 lg:w-[18.75rem] xl:-left-20',
       )}
       aria-live="polite"
     >
-      <p className="eyebrow flex items-center gap-2">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-fg-3" />
+      <p className="eyebrow">
         Ground truth<span className="sr-only">:</span>
       </p>
-      <p className="mt-2 leading-snug font-medium text-fg">
+      <p className="mt-2 text-[1.0625rem] leading-snug font-medium tracking-[-0.012em] text-fg">
         {image.diagnosis ?? 'Unknown diagnosis'}
         {image.confirmType ? <span className="font-normal text-fg-2"> ({image.confirmType})</span> : null}
         {image.sourceId ? <span className="sr-only">, {image.sourceId}</span> : null}
       </p>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
         {entry && style ? (
           <>
             <CodeChip className={cn(style.soft, style.text, 'border-transparent')}>{entry.code}</CodeChip>
@@ -111,19 +91,22 @@ function GroundTruthCard({ image }: { image: ExampleImage }) {
           </>
         ) : null}
         {image.sourceId ? (
-          <span aria-hidden="true" className="ml-auto font-mono text-[0.6875rem] tracking-wide text-fg-3">
+          <span aria-hidden="true" className="caption ml-auto">
             {image.sourceId}
           </span>
         ) : null}
       </div>
-      <p className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-fg-3">
+      <p className="mt-4 border-t border-line pt-3 text-[0.8125rem] leading-[1.45] tracking-[0.005em] text-pretty text-fg-3">
         Diagnosis confirmed by the archive, not a model output. {sourceLine(image)}.
       </p>
     </div>
   )
 }
 
-/** The hero composition: a framed real dermoscopy image, a scan ring, a filmstrip and the ground-truth card. */
+/**
+ * The hero composition: a real dermoscopy image framed as an atlas plate on a short stack of
+ * plates, a still reticle, a filmstrip to switch cases, and the ground-truth card.
+ */
 function HeroVisual() {
   const [index, setIndex] = useState(0)
   const image = HERO[index] ?? HERO[0]
@@ -131,23 +114,27 @@ function HeroVisual() {
   if (!image) return null
 
   return (
-    <div className="relative">
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -top-10 -bottom-6 -z-10 sm:-inset-x-12">
-        <DotPattern spacing={20} className="text-line-strong" />
-        <div className="absolute top-1/4 left-1/2 h-72 w-[80%] -translate-x-1/2 rounded-full bg-glow blur-3xl" />
-      </div>
+    <div className="relative mx-auto w-full max-w-xl pt-6 lg:max-w-none">
+      {/* Two plates peeking out above the frame: a stack of cases, for depth. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-0 bottom-10 rounded-2xl border border-line bg-surface/50"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-5 top-3 bottom-6 rounded-2xl border border-line bg-surface/80"
+      />
 
-      <figure className="relative m-0 overflow-hidden rounded-2xl border border-line bg-surface shadow-[inset_0_1px_0_0_rgb(255_255_255/0.06)]">
-        <div className="flex h-11 items-center justify-between gap-3 border-b border-line px-4">
-          <span className="flex min-w-0 items-center gap-2 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-3 uppercase">
-            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-brand" />
-            <span className="truncate">Dermoscopy · ISIC Archive</span>
+      <figure className="relative m-0 overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_32px_64px_-36px_rgb(0_0_0/0.4),0_8px_16px_-12px_rgb(0_0_0/0.1)] dark:shadow-[inset_0_1px_0_0_var(--highlight),0_32px_64px_-36px_rgb(0_0_0/0.8)]">
+        <figcaption className="flex h-11 items-center justify-between gap-3 border-b border-line px-4">
+          <span className="caption min-w-0 truncate">
+            <span className="text-fg-2">Fig. {index + 1}</span> · Dermoscopy, ISIC Archive
           </span>
-          <span className="shrink-0 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-3 uppercase tabular">
-            {String(index + 1).padStart(2, '0')} / {String(HERO.length).padStart(2, '0')}
+          <span className="caption shrink-0">
+            {index + 1} of {HERO.length}
           </span>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden bg-viewer">
+        </figcaption>
+        <div className="relative aspect-[4/3] overflow-hidden bg-viewer lg:aspect-[5/4]">
           <ExamplePicture
             key={image.id}
             image={image}
@@ -158,6 +145,7 @@ function HeroVisual() {
           />
           <ScanRing />
           <ViewfinderCorners inset="md" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-white/10 ring-inset" />
 
           {HERO.length > 1 ? (
             <div role="group" aria-label="Example images" className="absolute top-4 right-4 flex flex-col gap-2">
@@ -171,7 +159,7 @@ function HeroVisual() {
                     aria-label={`Example ${itemIndex + 1}: ${item.diagnosis ?? item.alt}`}
                     onClick={() => setIndex(itemIndex)}
                     className={cn(
-                      'relative size-11 overflow-hidden rounded-[8px] border bg-viewer transition-[opacity,border-color] duration-200',
+                      'relative size-11 overflow-hidden rounded-[8px] border bg-viewer transition-[opacity,border-color,transform] duration-200 ease-out active:scale-[0.96]',
                       active ? 'border-white/90 opacity-100' : 'border-white/30 opacity-70 hover:border-white/60 hover:opacity-100',
                     )}
                   >
@@ -198,51 +186,76 @@ function HeroVisual() {
   )
 }
 
-/** Landing hero: the promise and two calls to action on the left, a real dermoscopy composition on the right. */
+/** Short, true statements under the calls to action. No numbers the API did not send. */
+const TRUST = [
+  { icon: Lock, label: 'Photos never stored' },
+  { icon: Gauge, label: 'Says how sure it is' },
+  { icon: UserRoundX, label: 'No account needed' },
+] as const
+
+/**
+ * Landing hero: fills the first screen on desktop. The promise in the display serif, a short
+ * subline, two calls to action and three trust facts on the left; a real dermoscopy plate on the
+ * right; an honest note about the images along the bottom edge.
+ */
 export function LandingHero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-x-clip pt-10 pb-16 sm:pt-14 lg:pt-20 lg:pb-24">
-      <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="flex min-w-0 flex-col lg:col-span-6 xl:col-span-5">
-            <div className="animate-rise">
-              <Eyebrow>
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-                Research preview · 7 lesion types · HAM10000
-              </Eyebrow>
-            </div>
-            <h1 id="hero-title" className="mt-6 text-display text-balance text-fg animate-rise [animation-delay:60ms]">
-              A second look at a skin spot, <AnimatedGradientText>in seconds.</AnimatedGradientText>
+    <section aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
+      <Container className="flex flex-col lg:min-h-[max(40rem,calc(100svh-6.5rem))]">
+        <div className="grid flex-1 items-center gap-y-20 pt-14 pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-x-16 lg:py-16 xl:gap-x-20">
+          <div className="flex min-w-0 flex-col items-start">
+            <p className="eyebrow animate-rise">
+              Research preview<span className="hidden sm:inline"> · seven lesion types · HAM10000</span>
+            </p>
+            <h1
+              id="hero-title"
+              className="mt-5 font-serif text-[clamp(3rem,1.3rem+4.9vw,5.25rem)] leading-[1] font-[420] tracking-[-0.024em] text-balance text-fg animate-rise [animation-delay:60ms] sm:mt-6"
+            >
+              A second look at a skin spot, <span className="text-fg-3">in seconds</span>
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-pretty text-fg-2 animate-rise [animation-delay:120ms]">
+            <p className="mt-6 max-w-[33rem] text-[1.1875rem] leading-[1.45] tracking-[-0.01em] text-pretty text-fg-2 animate-rise [animation-delay:120ms] sm:mt-8 lg:text-[1.3125rem] lg:leading-[1.43]">
               Upload a close-up photo. A calibrated model ranks seven lesion types, says how sure it is, and suggests what to
               do next. It is not a diagnosis.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3 animate-rise [animation-delay:180ms]">
-              <Button size="lg" asChild>
+            <div className="mt-10 grid w-full gap-3 animate-rise [animation-delay:180ms] sm:flex sm:w-auto sm:flex-wrap sm:gap-4">
+              <Button size="lg" asChild className="h-12 px-7 text-[1.0625rem] has-[>svg]:px-6">
                 <Link to={ANALYZE_PATH} state={{ focusDropzone: true } satisfies AnalyzeLocationState} {...analyzePrefetchProps}>
                   Analyze a photo
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" asChild className="h-12 bg-surface/70 px-7 text-[1.0625rem]">
                 <a href={`#${TYPES_ID}`} onClick={(event: React.MouseEvent<HTMLAnchorElement>) => scrollToSection(event, TYPES_ID)}>
                   See the seven types
                 </a>
               </Button>
             </div>
-            <p className="mt-10 flex max-w-md items-start gap-2 border-t border-line pt-5 text-[0.8125rem] leading-relaxed text-fg-3 animate-rise [animation-delay:240ms]">
-              <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-              <span>
-                The images on this page are real dermoscopy from the ISIC Archive, shown with the diagnosis the archive
-                confirmed. No result on them comes from this model.
-              </span>
-            </p>
+            <ul
+              aria-label="At a glance"
+              className="mt-12 flex w-full max-w-[33rem] flex-wrap gap-x-5 gap-y-3 border-t border-line pt-6 text-[0.8125rem] leading-5 tracking-[0.01em] text-fg-2 animate-rise [animation-delay:240ms]"
+            >
+              {TRUST.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-2 whitespace-nowrap">
+                  <Icon aria-hidden="true" className="size-4 shrink-0 text-fg-3" strokeWidth={1.5} />
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="min-w-0 animate-rise [animation-delay:120ms] lg:col-span-6 xl:col-span-7">
+          <div className="min-w-0 animate-rise [animation-delay:120ms] lg:pb-8 lg:pl-6">
             <HeroVisual />
           </div>
+        </div>
+
+        <div className="border-t border-line pt-6 pb-10 lg:pb-8">
+          <p className="flex max-w-2xl items-start gap-2 text-[0.8125rem] leading-[1.5] tracking-[0.005em] text-pretty text-fg-3">
+            <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              The images on this page are real dermoscopy from the ISIC Archive, shown with the diagnosis the archive
+              confirmed. No result on them comes from this model.
+            </span>
+          </p>
         </div>
       </Container>
     </section>
