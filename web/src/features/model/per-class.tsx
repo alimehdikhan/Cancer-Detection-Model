@@ -28,7 +28,7 @@ function MetricBar({
   const scale = shown && value != null && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0
   return (
     <div className="grid grid-cols-[4.75rem_minmax(0,1fr)_3.5rem] items-center gap-3">
-      <span className="font-mono text-[0.6875rem] tracking-[0.06em] text-fg-3 uppercase">{label}</span>
+      <span className="text-xs font-medium text-fg-3">{label}</span>
       <span aria-hidden="true" className="relative h-1.5 overflow-hidden rounded-full bg-track">
         <span
           className={cn('bar-fill absolute inset-0 rounded-full', fill, muted && 'opacity-50')}
@@ -76,7 +76,7 @@ export function PerClassTable({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div
           aria-hidden="true"
-          className="flex items-center gap-5 font-mono text-[0.6875rem] tracking-[0.06em] text-fg-3 uppercase"
+          className="flex items-center gap-5 text-xs font-medium text-fg-3"
         >
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-6 rounded-full bg-fg-2" />
@@ -99,13 +99,13 @@ export function PerClassTable({
             aria-label="Order the rows by"
             className="gap-1 p-0"
           >
-            <ToggleGroupItem value="type" className="h-9 px-3 text-xs">
+            <ToggleGroupItem value="type" className="h-9 px-3 text-[0.8125rem]">
               Type
             </ToggleGroupItem>
-            <ToggleGroupItem value="recall" className="h-9 px-3 text-xs">
+            <ToggleGroupItem value="recall" className="h-9 px-3 text-[0.8125rem]">
               Recall
             </ToggleGroupItem>
-            <ToggleGroupItem value="precision" className="h-9 px-3 text-xs">
+            <ToggleGroupItem value="precision" className="h-9 px-3 text-[0.8125rem]">
               Precision
             </ToggleGroupItem>
           </ToggleGroup>
@@ -114,7 +114,7 @@ export function PerClassTable({
       <ol
         ref={ref}
         aria-label="Precision and recall by lesion type"
-        className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface"
+        className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface"
       >
         {rows.map((entry, index) => {
           const row = metrics?.per_class?.[entry.code]
@@ -134,7 +134,7 @@ export function PerClassTable({
                 <CodeChip className={cn(style.soft, style.text, 'mt-0.5 border-transparent')}>{entry.code}</CodeChip>
                 <div className="min-w-0">
                   <p className="leading-snug font-medium text-fg">{entry.name}</p>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs">
+                  <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[0.8125rem]">
                     <span className={style.text}>{CATEGORY_LABEL[entry.category]}</span>
                     {isYou ? <Badge variant="brand">Your latest result</Badge> : null}
                   </p>
@@ -151,7 +151,7 @@ export function PerClassTable({
                   delay={index * 45 + 80}
                 />
               </div>
-              <dl className="flex gap-5 font-mono text-xs text-fg-3 lg:flex-col lg:items-end lg:gap-1">
+              <dl className="flex gap-5 font-mono text-[0.75rem] text-fg-3 lg:flex-col lg:items-end lg:gap-1">
                 <div className="flex gap-1.5">
                   <dt>F1</dt>
                   <dd className="text-fg-2 tabular">{metricPercent(row?.f1)}</dd>
