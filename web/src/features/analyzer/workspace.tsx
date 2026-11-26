@@ -1,8 +1,7 @@
-import { Camera, CircleAlert, ImagePlus, Info, Plus, ScanSearch, X } from 'lucide-react'
+import { Camera, CircleAlert, ImagePlus, Info, Plus, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type * as React from 'react'
 
-import { BorderBeam } from '@/components/magic/border-beam'
 import { Button } from '@/components/ui/button'
 import { useApp } from '@/hooks/app-context'
 import type { SessionPlate } from '@/hooks/useAnalyzer'
@@ -117,19 +116,11 @@ export function AnalyzerWorkspace() {
   return (
     <section id={ANALYZE_ID} ref={rootRef} aria-labelledby="analyze-title" className="relative">
       {/* Workspace bar */}
-      <div className="border-b border-line bg-surface/50">
-        <div className="mx-auto flex min-h-14 w-full max-w-[90rem] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="hidden size-8 items-center justify-center rounded-[9px] border border-line bg-surface text-fg-2 sm:inline-flex"
-            >
-              <ScanSearch className="size-4" />
-            </span>
-            <h1 id="analyze-title" className="text-lg font-semibold tracking-[-0.015em] text-fg">
-              Analyze a photo
-            </h1>
-          </div>
+      <div className="border-b border-line">
+        <div className="mx-auto flex min-h-16 w-full max-w-[90rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
+          <h1 id="analyze-title" className="font-serif text-[1.75rem] leading-none font-[420] tracking-[-0.016em] text-fg">
+            Analyze a photo
+          </h1>
           <ModelChip status={status} model={model} className="max-w-full" />
           <div className="ml-auto hidden items-center gap-5 lg:flex">
             {/* At xl the rail carries the keyboard hints. */}
@@ -142,28 +133,27 @@ export function AnalyzerWorkspace() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[90rem] px-4 pt-4 pb-10 sm:px-6 sm:pt-6 lg:px-8 lg:pb-16">
-        <div className="grid items-start gap-5 xl:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="mx-auto w-full max-w-[90rem] px-4 pt-5 pb-12 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10 lg:pb-24">
+        <div className="grid items-start gap-6 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-8">
           {/* Rail (xl+) */}
-          <aside aria-label="Session and model" className="hidden flex-col gap-4 xl:sticky xl:top-20 xl:flex">
+          <aside aria-label="Session and model" className="hidden flex-col gap-6 xl:sticky xl:top-24 xl:flex">
             <HistoryRail {...history} />
             <ModelPanel status={status} model={model} />
-            <section aria-labelledby="keys-title" className="rounded-xl border border-line bg-surface p-3.5 pointer-coarse:hidden">
+            <section aria-labelledby="keys-title" className="border-t border-line pt-5 pointer-coarse:hidden">
               <h2 id="keys-title" className="eyebrow">
                 Keyboard
               </h2>
-              <KeyHints layout="stack" className="mt-2.5" />
+              <KeyHints layout="stack" className="mt-3" />
             </section>
           </aside>
 
-          <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
+          <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_23rem] xl:grid-cols-[minmax(0,1fr)_25rem] xl:gap-8">
             {/* Canvas column */}
-            <div className="flex min-w-0 flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-6">
               <div
                 ref={canvasRef}
-                className="relative scroll-mt-20 rounded-2xl border border-line bg-surface p-2 shadow-[inset_0_1px_0_0_color-mix(in_oklab,var(--color-fg)_5%,transparent)] sm:p-2.5"
+                className="relative scroll-mt-24 rounded-[20px] border border-line bg-surface p-2 shadow-sm dark:shadow-[inset_0_1px_0_0_var(--highlight),0_24px_60px_-32px_oklch(0_0_0/0.8)]"
               >
-                {reading ? <BorderBeam radius={20} size={200} duration={5} borderWidth={1.5} /> : null}
                 {active ? (
                   <Viewer plate={active} className="aspect-[4/3] w-full sm:aspect-auto sm:h-[26rem] lg:h-[30rem]" />
                 ) : (
@@ -180,22 +170,22 @@ export function AnalyzerWorkspace() {
                 <div
                   aria-hidden="true"
                   className={cn(
-                    'pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed transition-opacity duration-150 ease-out-quint',
+                    'pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-3 rounded-[12px] border-2 border-dashed transition-opacity duration-150 ease-out-quint',
                     paused
                       ? 'border-line-strong bg-surface'
-                      : 'border-brand bg-surface bg-[linear-gradient(var(--color-brand-soft),var(--color-brand-soft))] shadow-[0_0_0_6px_var(--color-glow)]',
+                      : 'border-brand bg-brand-soft',
                     dragging ? 'opacity-100' : 'opacity-0',
                   )}
                 >
                   <span
                     className={cn(
-                      'inline-flex size-12 items-center justify-center rounded-2xl border bg-surface',
+                      'inline-flex size-12 items-center justify-center rounded-[12px] border bg-surface',
                       paused ? 'border-line text-fg-3' : 'border-brand/40 text-brand',
                     )}
                   >
                     <ImagePlus className="size-5" />
                   </span>
-                  <p className={cn('text-base font-semibold', paused ? 'text-fg-2' : 'text-accent-foreground')}>
+                  <p className={cn('text-base font-medium', paused ? 'text-fg-2' : 'text-accent-foreground')}>
                     {paused ? 'Analysis is paused right now' : 'Release to analyze'}
                   </p>
                 </div>
@@ -205,7 +195,7 @@ export function AnalyzerWorkspace() {
                 <div
                   role={notice.tone === 'error' ? 'alert' : 'status'}
                   className={cn(
-                    'flex items-start gap-2.5 rounded-[10px] border px-3.5 py-2.5 text-sm leading-relaxed',
+                    'flex items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-relaxed',
                     notice.tone === 'error'
                       ? 'border-caution/30 bg-caution-soft text-caution-text'
                       : 'border-line bg-surface-2 text-fg-2',
@@ -243,7 +233,7 @@ export function AnalyzerWorkspace() {
             </div>
 
             {/* Result column */}
-            <div ref={resultRef} className={cn('min-w-0 scroll-mt-20', !active && 'max-lg:order-2')}>
+            <div ref={resultRef} className={cn('min-w-0 scroll-mt-24', !active && 'max-lg:order-2')}>
               <ResultPanel
                 active={active}
                 status={status}
@@ -269,7 +259,7 @@ export function AnalyzerWorkspace() {
 
       {/* Sticky action bar (phones and tablets): thumb-reachable, inside the section so it never covers the footer.
           Hidden while analysis is paused: the canvas then offers "Check again". */}
-      <div hidden={paused} className="sticky bottom-0 z-30 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+      <div hidden={paused} className="sticky bottom-0 z-30 border-t border-line bg-canvas/80 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_-20px_oklch(0.2_0.01_270/0.25)] backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(0))]:bg-canvas lg:hidden dark:bg-canvas/75">
         <div className="mx-auto flex max-w-xl gap-2">
           {reading ? (
             <Button variant="outline" size="lg" className="flex-1" onClick={analyzer.cancel}>
