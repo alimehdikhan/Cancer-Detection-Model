@@ -19,7 +19,7 @@ function NavItem({ label, to, onNavigate, mobile }: { label: string; to: string;
   const target = to
   const base = mobile
     ? 'flex h-12 items-center rounded-[10px] px-3 text-base font-medium transition-colors'
-    : 'inline-flex h-9 items-center rounded-[10px] px-3 text-sm font-medium transition-colors'
+    : 'inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium transition-[color,background-color,box-shadow] duration-150 ease-snappy'
 
   return (
     <NavLink
@@ -27,7 +27,12 @@ function NavItem({ label, to, onNavigate, mobile }: { label: string; to: string;
       onClick={onNavigate}
       {...(target === ANALYZE_PATH ? analyzePrefetchProps : {})}
       className={({ isActive }) =>
-        cn(base, isActive ? 'bg-surface-2 text-fg' : 'text-fg-2 hover:bg-surface-2 hover:text-fg')
+        cn(
+          base,
+          isActive
+            ? 'bg-surface-2 text-fg shadow-[inset_0_0_0_1px_var(--line)] dark:shadow-[inset_0_1px_0_0_var(--highlight),inset_0_0_0_1px_var(--line)]'
+            : 'text-fg-2 hover:bg-surface-2/70 hover:text-fg',
+        )
       }
     >
       {label}
@@ -58,7 +63,7 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/75 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(0))]:bg-canvas">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/72 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(0))]:bg-canvas dark:bg-canvas/65">
       <Container className={cn('flex h-16 items-center gap-3', onAnalyze && 'max-w-[90rem]')}>
         <Link to="/" className="-ml-1 rounded-[10px] px-1 py-1" aria-label="Dermsight, home">
           <Logo />
@@ -75,7 +80,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <Button
             size="sm"
-            className={cn('hidden', !onAnalyze && 'md:inline-flex')}
+            className={cn('ml-1 hidden h-8 rounded-lg px-3.5 has-[>svg]:px-3', !onAnalyze && 'md:inline-flex')}
             onClick={goToAnalyze}
             {...analyzePrefetchProps}
           >
