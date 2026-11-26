@@ -41,8 +41,9 @@ pnpm dev                               # http://localhost:5173 (proxies /api to 
 ```
 
 The frontend is React 19, TypeScript, Vite and Tailwind CSS v4, with shadcn/ui components on
-Radix, React Router (code-split routes), animated components built on `motion`, and the Geist
-typeface, self-hosted. `/` is the landing page and `/analyze` is the analyser. The example images
+Radix, React Router (code-split routes), animated components built on `motion`, and Newsreader
+(headlines) with Inter (text) and Geist Mono (codes), all
+self-hosted. `/` is the landing page and `/analyze` is the analyser. The example images
 are real ISIC Archive dermoscopy images (CC0), credited at `/about#credits`; after changing
 `web/public/images/credits.json`, run `pnpm gen:images`. Set `API_PROXY_TARGET` to proxy to a
 different API address.
@@ -64,10 +65,10 @@ cache). The API serves the model in `models/current/`. To add API replicas, run
 
 ## Training a real model
 
-Training needs a GPU and a [Kaggle API token](https://www.kaggle.com/settings) for the dataset.
+Training needs a GPU. The dataset downloads from Harvard Dataverse, with no account needed.
 
 **Google Colab (easiest):** open [`notebooks/train_colab.ipynb`](notebooks/train_colab.ipynb) in
-Colab, select a GPU runtime, and run all cells. It downloads `model.zip` at the end. Unzip it into
+Colab, select a GPU runtime (a free T4 is enough), and run all cells. It downloads `model.zip` at the end. Unzip it into
 `models/current/` and restart the API. The repository must be pushed to GitHub first, because the
 notebook clones it.
 
