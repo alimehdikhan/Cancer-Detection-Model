@@ -42,31 +42,31 @@ export function Pipeline() {
   ]
 
   return (
-    <Section id={HOW_IT_WORKS_ID} tabIndex={-1} aria-labelledby="pipeline-title" bordered className="outline-none">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <Section id={HOW_IT_WORKS_ID} tabIndex={-1} aria-labelledby="pipeline-title" bordered className="bg-surface-2/45 py-20 outline-none sm:py-24 lg:py-32 dark:bg-surface/40">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
         <Reveal>
           <SectionHeader
             eyebrow="How it works"
-            title="From photo to answer in three steps."
+            title="From photo to answer in three steps"
             titleId="pipeline-title"
             description="Nothing is stored along the way. The photo exists only in your tab and, briefly, in the service’s memory."
           />
         </Reveal>
         <Link
           to="/about"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-sm font-medium text-fg-2 transition-colors hover:text-fg"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-[0.9375rem] font-medium text-fg-2 transition-colors hover:text-fg"
         >
           The full pipeline
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
 
-      <div ref={containerRef} className="relative mt-12">
+      <div ref={containerRef} className="relative mt-14 lg:mt-16">
         <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => {
             const Icon = step.icon
             return (
-              <li key={step.title} className="relative z-10 rounded-xl border border-line bg-surface p-6">
+              <li key={step.title} className="relative z-10 rounded-2xl border border-line bg-surface p-7 shadow-xs lg:p-8">
                 <div className="flex items-center justify-between">
                   <span
                     ref={step.ref}
@@ -74,10 +74,10 @@ export function Pipeline() {
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-xs text-fg-3 tabular">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-[0.75rem] text-fg-3 tabular">{String(index + 1).padStart(2, '0')}</span>
                 </div>
-                <h3 className="mt-5 text-h3 text-fg">{step.title}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-2">{step.caption}</p>
+                <h3 className="mt-7 text-h3 text-fg">{step.title}</h3>
+                <p className="mt-2.5 text-base leading-[1.5] text-pretty text-fg-2">{step.caption}</p>
               </li>
             )
           })}
