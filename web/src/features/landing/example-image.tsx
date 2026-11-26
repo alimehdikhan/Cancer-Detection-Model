@@ -119,7 +119,7 @@ export function ExampleFigure({
       <div className={cn('relative overflow-hidden rounded-[10px] border border-line bg-viewer', aspect)}>
         <ExamplePicture image={image} sizes={sizes} className="absolute inset-0" />
       </div>
-      <figcaption className="text-xs leading-snug text-fg-3">
+      <figcaption className="text-[0.8125rem] leading-snug text-fg-3">
         {image.diagnosis ? (
           <span className="block text-fg-2">
             Ground truth: {image.diagnosis}
@@ -131,7 +131,7 @@ export function ExampleFigure({
                   href={image.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-[0.6875rem] underline decoration-line-strong underline-offset-2 transition-colors hover:text-fg"
+                  className="font-mono text-[0.75rem] underline decoration-line-strong underline-offset-2 transition-colors hover:text-fg"
                 >
                   {image.sourceId}
                   <span className="sr-only"> on the ISIC Archive (opens in a new tab)</span>
