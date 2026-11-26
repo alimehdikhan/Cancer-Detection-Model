@@ -80,7 +80,7 @@ export function Pipeline({ model }: { model: ModelInfo | null }) {
   )
 
   return (
-    <ol ref={containerRef} className="relative flex flex-col gap-4">
+    <ol ref={containerRef} className="relative flex flex-col gap-5">
       {steps.map((step, index) => {
         const Icon = step.icon
         return (
@@ -94,12 +94,12 @@ export function Pipeline({ model }: { model: ModelInfo | null }) {
             >
               <Icon className="size-[18px]" aria-hidden="true" />
             </span>
-            <div className="min-w-0 rounded-xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-line-strong">
+            <div className="min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-xs transition-colors duration-200 hover:border-line-strong sm:p-7">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="font-mono text-xs text-fg-3 tabular">{String(index + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[0.75rem] text-fg-3 tabular">{String(index + 1).padStart(2, '0')}</span>
                 <span
                   className={cn(
-                    'rounded-full px-2 py-px font-mono text-[0.625rem] tracking-[0.08em] uppercase',
+                    'rounded-full px-2 py-px text-xs',
                     step.where === 'Your browser' ? 'bg-brand-soft text-brand' : 'bg-surface-2 text-fg-2',
                   )}
                 >
@@ -108,7 +108,7 @@ export function Pipeline({ model }: { model: ModelInfo | null }) {
               </div>
               <h3 className="mt-2 text-h3 text-fg">{step.title}</h3>
               <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-pretty text-fg-2">{step.body}</p>
-              <p className="mt-4 border-t border-line pt-3 font-mono text-xs text-fg-3">
+              <p className="mt-4 border-t border-line pt-3 font-mono text-[0.75rem] text-fg-3">
                 Passes on: <span className="text-fg-2">{step.passes}</span>
               </p>
             </div>
