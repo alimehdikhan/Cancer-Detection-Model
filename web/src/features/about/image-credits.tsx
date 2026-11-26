@@ -35,7 +35,7 @@ function CreditItem({ image }: { image: ExampleImage }) {
   const thumb = image.src.thumb ?? image.src.card ?? image.src.hero ?? image.src.full
 
   return (
-    <li className="flex min-w-0 gap-4 rounded-xl border border-line bg-surface p-3">
+    <li className="flex min-w-0 gap-4 rounded-2xl border border-line bg-surface p-4">
       {thumb ? (
         <img
           src={thumb}
@@ -56,8 +56,8 @@ function CreditItem({ image }: { image: ExampleImage }) {
           ) : null}
           <span className="min-w-0 text-sm leading-5 font-medium text-pretty text-fg">{image.diagnosis ?? image.alt}</span>
         </p>
-        {image.confirmType ? <p className="text-xs text-fg-2">Confirmed by {image.confirmType}</p> : null}
-        <p className="text-xs text-fg-2">
+        {image.confirmType ? <p className="text-[0.8125rem] text-fg-2">Confirmed by {image.confirmType}</p> : null}
+        <p className="text-[0.8125rem] text-fg-2">
           <a href={image.sourceUrl} target="_blank" rel="noreferrer" className={cn(linkClass, 'font-mono')}>
             {image.sourceId ?? 'Source'}
             <ArrowUpRight className="ml-0.5 inline size-3 align-[-1px]" aria-hidden="true" />
@@ -65,7 +65,7 @@ function CreditItem({ image }: { image: ExampleImage }) {
           </a>
           {HERO_SOURCES.has(image.sourceId ?? image.id) ? <span className="text-fg-2"> · also in the hero</span> : null}
         </p>
-        <p className="text-xs text-fg-2">
+        <p className="text-[0.8125rem] text-fg-2">
           {licenseUrl ? (
             <a href={licenseUrl} target="_blank" rel="noreferrer" className={linkClass}>
               {image.license}
