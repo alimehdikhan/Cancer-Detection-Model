@@ -2,7 +2,6 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Cpu, Info } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
 
 import { Container, Eyebrow } from '@/components/layout/primitives'
-import { DotPattern } from '@/components/magic/dot-pattern'
 import { SpotlightCard } from '@/components/magic/spotlight-card'
 import { Button } from '@/components/ui/button'
 import { IconTile } from '@/components/layout/icon-tile'
@@ -22,14 +21,10 @@ export default function NotFoundRoute() {
 
   return (
     <section aria-labelledby="page-title" className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <DotPattern className="text-line-strong/80" />
-        <div className="absolute top-0 left-1/2 h-[26rem] w-[40rem] max-w-[140%] -translate-x-1/2 -translate-y-1/3 rounded-full bg-glow blur-3xl" />
-      </div>
-      <Container className="flex min-h-[70svh] flex-col items-center justify-center gap-6 py-20 text-center sm:py-28">
+      <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col items-center justify-center gap-6 py-16 text-center sm:gap-7 sm:py-20">
         <p
           aria-hidden="true"
-          className="animate-rise bg-gradient-to-b from-fg to-fg/25 bg-clip-text font-mono text-[clamp(5rem,16vw,9rem)] leading-none font-semibold tracking-[-0.06em] text-transparent tabular"
+          className="animate-rise font-serif text-[clamp(5rem,16vw,9rem)] leading-none font-[380] tracking-[-0.03em] text-fg-3 tabular"
         >
           404
         </p>
@@ -39,10 +34,10 @@ export default function NotFoundRoute() {
           </span>
         </Eyebrow>
         <h1 id="page-title" className="animate-rise text-h2 text-balance text-fg" style={{ animationDelay: '120ms' }}>
-          This page doesn’t exist.
+          This page doesn’t exist
         </h1>
         <p
-          className="animate-rise max-w-[46ch] text-lg leading-relaxed text-pretty text-fg-2"
+          className="animate-rise max-w-[34em] text-[1.0625rem] leading-[1.47] text-pretty text-fg-2 sm:text-lg"
           style={{ animationDelay: '160ms' }}
         >
           The link may be broken, or the page may have moved. Everything Dermsight does starts from the analyser.
@@ -67,13 +62,13 @@ export default function NotFoundRoute() {
 
         <nav
           aria-label="Other pages"
-          className="animate-rise mt-10 w-full max-w-3xl"
+          className="animate-rise mt-10 w-full max-w-3xl sm:mt-12"
           style={{ animationDelay: '260ms' }}
         >
-          <ul className="grid gap-3 text-left sm:grid-cols-3">
+          <ul className="grid gap-4 text-left sm:grid-cols-3 sm:gap-5">
             {PLACES.map((place) => (
               <SpotlightCard as="li" key={place.to} className="p-0">
-                <Link to={place.to} className="group flex h-full flex-col gap-3 rounded-xl p-5">
+                <Link to={place.to} className="group flex h-full flex-col gap-3 rounded-2xl p-6">
                   <span className="flex items-center justify-between">
                     <IconTile icon={place.icon} />
                     <ArrowUpRight
@@ -81,8 +76,8 @@ export default function NotFoundRoute() {
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="font-semibold text-fg">{place.title}</span>
-                  <span className="text-sm leading-relaxed text-fg-2">{place.body}</span>
+                  <span className="font-medium text-fg">{place.title}</span>
+                  <span className="text-[0.9375rem] leading-[1.47] text-pretty text-fg-2">{place.body}</span>
                 </Link>
               </SpotlightCard>
             ))}
