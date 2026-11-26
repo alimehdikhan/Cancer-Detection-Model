@@ -108,7 +108,7 @@ function FactsPanel() {
     <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05),0_24px_60px_-36px_rgb(0_0_0/0.45)]">
       <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-2/50 px-5 py-3">
         <span className="eyebrow">Fact sheet</span>
-        <span className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.06em] text-fg-2 uppercase">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-fg-2">
           <StatusDot status={status} />
           {statusLabel(status)}
         </span>
@@ -133,7 +133,7 @@ export default function AboutRoute() {
     <>
       <PageHero
         eyebrow="About Dermsight"
-        title="How a photo becomes a result."
+        title="How a photo becomes a result"
         description="Dermsight is a research preview with inspectable code: a skin lesion classifier trained on the public HAM10000 dataset, with calibrated confidence and no stored photos. Here is exactly what happens, what it can’t do, and where the data comes from."
         aside={<FactsPanel />}
       >
@@ -150,7 +150,7 @@ export default function AboutRoute() {
         </nav>
       </PageHero>
 
-      <Section id="pipeline" aria-labelledby="pipeline-title">
+      <Section className="py-20 sm:py-24 lg:py-32" id="pipeline" aria-labelledby="pipeline-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <div className="flex flex-col gap-6 lg:sticky lg:top-24">
@@ -160,12 +160,12 @@ export default function AboutRoute() {
                 titleId="pipeline-title"
                 description="From your photo to a ranked result. Each step says what it passes to the next, using the live settings of the loaded model."
               />
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
-                <div className="bg-surface p-4">
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                <div className="bg-surface p-5 sm:p-6">
                   <dt className="eyebrow">Sent</dt>
                   <dd className="mt-1.5 text-sm text-fg">One JPEG, ≤ 1024 px, no metadata</dd>
                 </div>
-                <div className="bg-surface p-4">
+                <div className="bg-surface p-5 sm:p-6">
                   <dt className="eyebrow">Returned</dt>
                   <dd className="mt-1.5 text-sm text-fg">7 probabilities, a risk level, an unsure flag</dd>
                 </div>
@@ -178,7 +178,7 @@ export default function AboutRoute() {
         </div>
       </Section>
 
-      <Section id="privacy" aria-labelledby="privacy-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" id="privacy" aria-labelledby="privacy-title" bordered>
         <div className="flex flex-col gap-10">
           <SectionHeader
             eyebrow="Privacy"
@@ -202,7 +202,7 @@ export default function AboutRoute() {
         </div>
       </Section>
 
-      <Section id="limitations" aria-labelledby="limitations-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" id="limitations" aria-labelledby="limitations-title" bordered>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <div className="flex flex-col gap-6 lg:sticky lg:top-24">
@@ -226,7 +226,7 @@ export default function AboutRoute() {
         </div>
       </Section>
 
-      <Section id="dataset" aria-labelledby="dataset-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" id="dataset" aria-labelledby="dataset-title" bordered>
         <div className="flex flex-col gap-10">
           <SectionHeader
             eyebrow="Dataset and licence"
@@ -234,12 +234,12 @@ export default function AboutRoute() {
             titleId="dataset-title"
             description="A large, public collection of dermatoscopic images of common pigmented skin lesions, gathered from several sources and labelled by experts."
           />
-          <Reveal className="grid gap-4 lg:grid-cols-12">
-            <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3 lg:col-span-12">
+          <Reveal className="grid gap-6 lg:grid-cols-12">
+            <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:col-span-12">
               {DATASET_FACTS.map((fact) => (
                 <div key={fact.label} className="flex flex-col gap-1.5 bg-surface p-6">
                   <dt className="eyebrow order-2">{fact.label}</dt>
-                  <dd className="order-1 text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-fg tabular">
+                  <dd className="order-1 font-serif text-[2rem] leading-none font-[400] tracking-[-0.02em] text-fg tabular">
                     {fact.value}
                   </dd>
                 </div>
@@ -258,7 +258,7 @@ export default function AboutRoute() {
                 education only.
               </p>
             </SpotlightCard>
-            <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface lg:col-span-5">
+            <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-5">
               {EXTERNAL.map((link) => (
                 <li key={link.label}>
                   <a
@@ -269,7 +269,7 @@ export default function AboutRoute() {
                   >
                     <span className="min-w-0">
                       <span className="block font-medium text-fg">{link.label}</span>
-                      <span className="block truncate font-mono text-xs text-fg-3">{link.detail}</span>
+                      <span className="block truncate font-mono text-[0.75rem] text-fg-3">{link.detail}</span>
                     </span>
                     <ArrowUpRight
                       className="size-4 shrink-0 text-fg-3 transition-transform duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
@@ -284,7 +284,7 @@ export default function AboutRoute() {
         </div>
       </Section>
 
-      <Section id="credits" aria-labelledby="credits-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" id="credits" aria-labelledby="credits-title" bordered>
         <div className="flex flex-col gap-10">
           <SectionHeader
             eyebrow="Credits"
@@ -311,13 +311,9 @@ export default function AboutRoute() {
         </div>
       </Section>
 
-      <Section aria-labelledby="disclaimer-title" bordered>
-        <Reveal className="grid gap-4 lg:grid-cols-2">
-          <div className="relative isolate flex flex-col gap-5 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8">
-            <div
-              aria-hidden="true"
-              className="absolute -top-24 -left-20 -z-10 h-56 w-80 rounded-full bg-glow blur-3xl"
-            />
+      <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="disclaimer-title" bordered>
+        <Reveal className="grid gap-6 lg:grid-cols-2">
+          <div className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-xs sm:p-8 dark:shadow-[inset_0_1px_0_0_var(--highlight)]">
             <IconTile icon={ShieldCheck} />
             <div>
               <h2 id="disclaimer-title" className="text-h3 text-fg">
