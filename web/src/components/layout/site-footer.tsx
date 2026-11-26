@@ -1,8 +1,9 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 import { ANALYZE_PATH, analyzePrefetchProps } from '@/hooks/useGoToAnalyze'
 import { API_DOCS_URL, DATASET_CITATION, DATASET_LICENSE } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
 import { Logo } from './logo'
 import { Container } from './primitives'
@@ -27,9 +28,10 @@ const COLUMNS = [
 ] as const
 
 export function SiteFooter() {
+  const wide = useLocation().pathname === ANALYZE_PATH
   return (
     <footer className="border-t border-line bg-canvas">
-      <Container className="grid gap-10 py-14 md:grid-cols-12">
+      <Container className={cn('grid gap-10 py-16 md:grid-cols-12 lg:py-20', wide && 'max-w-[90rem]')}>
         <div className="flex flex-col gap-3 md:col-span-5">
           <Logo />
           <p className="max-w-sm text-sm text-fg-2">
@@ -39,8 +41,8 @@ export function SiteFooter() {
         </div>
 
         {COLUMNS.map((column) => (
-          <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2 md:col-span-2">
-            <p className="eyebrow mb-1">{column.title}</p>
+          <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2.5 md:col-span-2">
+            <p className="eyebrow mb-1.5">{column.title}</p>
             {column.links.map((link) => (
               <Link
                 key={link.to}
@@ -54,8 +56,8 @@ export function SiteFooter() {
           </nav>
         ))}
 
-        <div className="flex flex-col gap-2 md:col-span-3">
-          <p className="eyebrow mb-1">Developers</p>
+        <div className="flex flex-col gap-2.5 md:col-span-3">
+          <p className="eyebrow mb-1.5">Developers</p>
           <a href={API_DOCS_URL} className="inline-flex w-fit items-center gap-1 text-sm text-fg-2 transition-colors hover:text-fg">
             API docs
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -64,11 +66,16 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t border-line">
-        <Container className="flex flex-col gap-3 py-6 text-xs text-fg-3 md:flex-row md:items-start md:justify-between md:gap-8">
+        <Container
+          className={cn(
+            'flex flex-col gap-3 py-7 text-xs text-fg-3 md:flex-row md:items-start md:justify-between md:gap-8',
+            wide && 'max-w-[90rem]',
+          )}
+        >
           <p className="max-w-3xl">
             Trained on HAM10000. {DATASET_CITATION} {DATASET_LICENSE}.
           </p>
-          <p className="shrink-0 font-mono tracking-[0.06em] uppercase">Not a medical device</p>
+          <p className="shrink-0 font-medium">Not a medical device</p>
         </Container>
       </div>
     </footer>
