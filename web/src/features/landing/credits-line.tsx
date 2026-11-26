@@ -12,7 +12,7 @@ export function CreditsLine() {
   if (!LICENCES) return null
   return (
     <div className="border-t border-line">
-      <Container className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-5 text-center text-xs text-fg-3">
+      <Container className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-5 text-center text-[0.8125rem] text-fg-3">
         <ImageIcon className="size-3.5 shrink-0" aria-hidden="true" />
         <span>
           Images: ISIC Archive{PHOTOS.length ? ' and credited photographers' : ''}, {LICENCES}.
