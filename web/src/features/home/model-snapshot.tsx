@@ -31,7 +31,7 @@ function SpecList({ model }: { model: ModelInfo | null }) {
     : []
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-5">
+    <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs sm:p-7">
       <p className="eyebrow">Running now</p>
       {model ? (
         <dl className="mt-4 flex flex-col">
@@ -60,16 +60,16 @@ function SpecList({ model }: { model: ModelInfo | null }) {
 
 function MetricTiles({ metrics }: { metrics: Metrics }) {
   return (
-    <div className="flex flex-col gap-4">
-      <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+    <div className="flex flex-col gap-5">
+      <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-xs sm:grid-cols-2">
         {METRICS.map(({ key, label, hint }) => (
-          <li key={key} className="flex flex-col gap-2 bg-surface p-5">
+          <li key={key} className="flex flex-col gap-2 bg-surface p-6 sm:p-7">
             <p className="eyebrow">{label}</p>
             <NumberTicker
               value={metrics[key] * 100}
               decimals={1}
               format={(n) => `${n.toFixed(1)}%`}
-              className="text-[2.25rem] leading-none font-semibold tracking-[-0.03em] text-fg"
+              className="font-serif text-[2.5rem] leading-none font-[400] tracking-[-0.02em] text-fg"
             />
             <p className="text-sm leading-relaxed text-fg-2">{hint}</p>
           </li>
@@ -85,7 +85,7 @@ function MetricTiles({ metrics }: { metrics: Metrics }) {
 
 function NotTrained({ dev }: { dev: boolean }) {
   return (
-    <div className="flex h-full flex-col gap-5 rounded-xl border border-dashed border-line-strong bg-surface-2/40 p-6">
+    <div className="flex h-full flex-col gap-5 rounded-2xl border border-dashed border-line-strong bg-surface/70 p-7 sm:p-8">
       <div className="flex items-start gap-3">
         <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-caution-soft text-caution-text">
           <FlaskConical className="size-[18px]" aria-hidden="true" />
@@ -117,7 +117,7 @@ function NotTrained({ dev }: { dev: boolean }) {
 
 function Unavailable({ offline, onRetry }: { offline: boolean; onRetry: () => void }) {
   return (
-    <div className="flex h-full flex-col items-start gap-4 rounded-xl border border-dashed border-line-strong bg-surface-2/40 p-6">
+    <div className="flex h-full flex-col items-start gap-4 rounded-2xl border border-dashed border-line-strong bg-surface/70 p-7 sm:p-8">
       <span className="inline-flex size-10 items-center justify-center rounded-[10px] bg-surface-2 text-fg-2">
         <CloudOff className="size-[18px]" aria-hidden="true" />
       </span>
@@ -154,29 +154,29 @@ export function ModelSnapshot() {
   }
 
   return (
-    <Section aria-labelledby="snapshot-title" bordered>
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <Section className="bg-surface-2/45 py-20 sm:py-24 lg:py-32 dark:bg-surface/40" aria-labelledby="snapshot-title" bordered>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
         <Reveal>
           <SectionHeader
             eyebrow="Model snapshot"
-            title="Live numbers, straight from the model."
+            title="Live numbers, straight from the model"
             titleId="snapshot-title"
             description="Everything here is read from the running service. Nothing is typed in by hand."
           />
         </Reveal>
         <Link
           to="/model"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-sm font-medium text-fg-2 transition-colors hover:text-fg"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md text-[0.9375rem] font-medium text-fg-2 transition-colors hover:text-fg"
         >
           Open the model card
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
 
-      <Reveal delay={80} className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="flex flex-col gap-4">
+      <Reveal delay={80} className="mt-14 grid gap-6 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="flex flex-col gap-5">
           <SpecList model={model} />
-          <p className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.06em] text-fg-3 uppercase">
+          <p className="flex items-center gap-2 text-xs font-medium text-fg-3">
             <StatusDot status={status} />
             <span className={cn(status === 'ready' && 'text-fg-2')}>{statusLabel(status)}</span>
             <span aria-hidden="true">·</span>
