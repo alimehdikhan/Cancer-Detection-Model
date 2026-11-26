@@ -8,7 +8,7 @@ export function Container({ className, ...props }: React.ComponentProps<'div'>) 
 }
 
 export interface SectionProps extends React.ComponentProps<'section'> {
-  /** Vertical rhythm. 'default' = py-20 lg:py-28, 'tight' = py-12 lg:py-16, 'none' = no padding. */
+  /** Vertical rhythm. 'default' = 80 / 96 / 144px, 'tight' = 56 / 80px, 'none' = no padding. */
   spacing?: 'default' | 'tight' | 'none'
   /** Hairline top border. Default false. */
   bordered?: boolean
@@ -22,8 +22,8 @@ export function Section({ spacing = 'default', bordered = false, contained = tru
     <section
       className={cn(
         'relative', // anchor offset: html scroll-padding-top in index.css (= the header height)
-        spacing === 'default' && 'py-20 lg:py-28',
-        spacing === 'tight' && 'py-12 lg:py-16',
+        spacing === 'default' && 'py-20 sm:py-24 lg:py-36',
+        spacing === 'tight' && 'py-14 lg:py-20',
         bordered && 'border-t border-line',
         className,
       )}
@@ -35,7 +35,7 @@ export function Section({ spacing = 'default', bordered = false, contained = tru
 }
 
 export interface SectionHeaderProps {
-  /** Mono uppercase micro-label above the title. */
+  /** Short sentence-case label above the title. */
   eyebrow?: React.ReactNode
   title: React.ReactNode
   /** id for the <h2>, to pair with the section's aria-labelledby. */
@@ -51,35 +51,27 @@ export interface SectionHeaderProps {
 export function SectionHeader({ eyebrow, title, titleId, description, align = 'left', as = 'h2', className }: SectionHeaderProps) {
   const Heading = as
   return (
-    <div className={cn('flex max-w-2xl flex-col gap-3', align === 'center' && 'mx-auto items-center text-center', className)}>
+    <div className={cn('flex max-w-2xl flex-col gap-4', align === 'center' && 'mx-auto items-center text-center', className)}>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <Heading id={titleId} className={cn(as === 'h1' ? 'text-display' : 'text-h2', 'text-fg')}>
         {title}
       </Heading>
-      {description ? <p className="text-lg leading-relaxed text-fg-2">{description}</p> : null}
+      {description ? <p className="mt-1 max-w-[36em] text-lg text-pretty text-fg-2 sm:text-xl">{description}</p> : null}
     </div>
   )
 }
 
-/** Mono uppercase label pill, e.g. the hero eyebrow "Research preview · 7 lesion types". */
+/** Quiet sentence-case label above a page title, e.g. "Model card". Text only, no pill. */
 export function Eyebrow({ className, ...props }: React.ComponentProps<'span'>) {
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-xs tracking-[0.08em] text-fg-2 uppercase',
-        className,
-      )}
-      {...props}
-    />
-  )
+  return <span className={cn('eyebrow inline-flex items-center gap-2', className)} {...props} />
 }
 
-/** Small mono code chip, e.g. "mel". Pass a category soft/text class for colour. */
+/** Small mono code chip, written the way the dataset writes it, e.g. "mel". Pass a category soft/text class for colour. */
 export function CodeChip({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span
       className={cn(
-        'inline-flex h-5 items-center rounded-[6px] border border-line bg-surface-2 px-1.5 font-mono text-[0.6875rem] font-medium tracking-wide text-fg-2 uppercase',
+        'inline-flex h-5 items-center rounded-[6px] border border-line bg-surface-2 px-1.5 font-mono text-[0.75rem] leading-none font-medium text-fg-2 lowercase',
         className,
       )}
       {...props}
