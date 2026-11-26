@@ -33,17 +33,17 @@ export function GroundTruth({
   const match = result && sample.code ? result.top.code === sample.code : null
 
   return (
-    <section aria-label="Ground truth for this example" className={cn('rounded-xl border border-line bg-surface-2/60 p-4', className)}>
+    <section aria-label="Ground truth for this example" className={cn('rounded-2xl border border-line bg-surface-2/60 p-5', className)}>
       <p className="text-sm leading-relaxed text-fg">
-        <span className="font-semibold">Ground truth for this example:</span> {groundTruthText(sample)}
+        <span className="font-medium">Ground truth for this example:</span> {groundTruthText(sample)}
       </p>
       {expected ? (
         <p className="mt-1 text-sm text-fg-2">
-          Dataset class: {expected.name} <span className="font-mono text-xs text-fg-3 uppercase">({expected.code})</span>
+          Dataset class: {expected.name} <span className="font-mono text-xs text-fg-3">({expected.code})</span>
         </p>
       ) : null}
       {match !== null && result ? (
-        <p className="mt-2.5 flex items-start gap-2 border-t border-line pt-2.5 text-sm text-fg-2">
+        <p className="mt-3 flex items-start gap-2 border-t border-line pt-3 text-sm text-fg-2">
           <span
             aria-hidden="true"
             className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-line-strong text-fg"
@@ -57,7 +57,7 @@ export function GroundTruth({
           </span>
         </p>
       ) : null}
-      <p className="mt-2.5 text-xs text-fg-3">
+      <p className="mt-3 text-xs text-fg-3">
         Image: {sampleRef(sample)}, ISIC Archive{sample.attribution ? ` (${sample.attribution})` : ''}, {sample.license}.{' '}
         {sample.sourceUrl ? (
           <a
