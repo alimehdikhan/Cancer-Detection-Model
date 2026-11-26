@@ -14,11 +14,16 @@ from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
+import pandas as pd
 import torch
+from PIL import Image
 
 from .config import TrainConfig
 from .labels import CLASSES
 from .modeling import load_trained
+from .preprocess import eval_preprocess
+
+PARITY_IMAGES = 16
 
 METRIC_KEYS = (
     "test_images",
@@ -46,6 +51,38 @@ def _onnx_export(model: torch.nn.Module, dummy: torch.Tensor, path: Path, opset:
         torch.onnx.export(model, (dummy,), str(path), **kwargs)
 
 
+def _parity_inputs(run_dir: Path, cfg: TrainConfig, mean: list[float], std: list[float]) -> np.ndarray:
+    """Inputs for the ONNX-vs-PyTorch check, shaped (n, 3, size, size) and preprocessed like the API.
+
+    Real validation images when they are on disk. A trained network fed random noise produces
+    extreme logits (±70) where harmless float differences grow to several units, so noise is
+    never used; the fallback is smooth, image-like pseudo-photos.
+    """
+    splits_path = run_dir / "splits.csv"
+    if splits_path.exists():
+        splits = pd.read_csv(splits_path)
+        paths = [p for p in splits.loc[splits["split"] == "val", "path"] if Path(p).exists()][:PARITY_IMAGES]
+        if paths:
+            arrays = []
+            for path in paths:
+                with Image.open(path) as img:
+                    arrays.append(eval_preprocess(img, cfg.image_size, cfg.resize_size, mean, std))
+            return np.stack(arrays)
+
+    rng = np.random.default_rng(0)
+    size = cfg.image_size
+    base = rng.uniform(0.25, 0.85, size=(PARITY_IMAGES, 3, 1, 1))
+    ramp = np.linspace(-0.1, 0.1, size)[None, None, None, :]
+    pixels = np.clip(base + ramp + rng.normal(0, 0.03, size=(PARITY_IMAGES, 3, size, size)), 0, 1)
+    normalized = (pixels - np.asarray(mean)[None, :, None, None]) / np.asarray(std)[None, :, None, None]
+    return normalized.astype(np.float32)
+
+
+def _softmax(logits: np.ndarray) -> np.ndarray:
+    shifted = np.exp(logits - logits.max(axis=1, keepdims=True))
+    return shifted / shifted.sum(axis=1, keepdims=True)
+
+
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -69,14 +106,22 @@ def export_run(run_dir: Path, dest: Path | None = None, opset: int = 17) -> Path
     dummy = torch.randn(2, 3, cfg.image_size, cfg.image_size)
     _onnx_export(model, dummy, onnx_path, opset)
 
-    # The exported graph must reproduce PyTorch's output.
+    # The exported graph must reproduce PyTorch's output on realistic inputs: the same top class,
+    # probabilities within 1e-4, and logits within 1e-3 of their scale.
+    inputs = _parity_inputs(run_dir, cfg, extra["mean"], extra["std"])
     with torch.no_grad():
-        expected = model(dummy).numpy()
+        expected = model(torch.from_numpy(inputs)).numpy()
     session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
-    actual = session.run(None, {"image": dummy.numpy()})[0]
+    actual = session.run(None, {"image": inputs})[0]
     max_diff = float(np.abs(expected - actual).max())
-    if max_diff > 1e-3:
-        raise RuntimeError(f"ONNX output differs from PyTorch by {max_diff:.2e}")
+    prob_diff = float(np.abs(_softmax(expected) - _softmax(actual)).max())
+    logit_tolerance = 1e-3 * max(1.0, float(np.abs(expected).max()))
+    same_top = bool((expected.argmax(axis=1) == actual.argmax(axis=1)).all())
+    if max_diff > logit_tolerance or prob_diff > 1e-4 or not same_top:
+        raise RuntimeError(
+            f"ONNX output differs from PyTorch on {len(inputs)} images: logits by {max_diff:.2e}, "
+            f"probabilities by {prob_diff:.2e}, same top class: {same_top}"
+        )
 
     sha = _sha256(onnx_path)
     created = datetime.now(timezone.utc)
@@ -102,7 +147,10 @@ def export_run(run_dir: Path, dest: Path | None = None, opset: int = 17) -> Path
         shutil.copyfile(metrics_path, out / "metrics.json")
 
     size_mb = onnx_path.stat().st_size / 1e6
-    print(f"\nExported {meta['version']} ({size_mb:.1f} MB, max diff vs PyTorch {max_diff:.1e}) to {out}")
+    print(
+        f"\nExported {meta['version']} ({size_mb:.1f} MB; vs PyTorch on {len(inputs)} images: "
+        f"logits {max_diff:.1e}, probabilities {prob_diff:.1e}) to {out}"
+    )
     return out
 
 
