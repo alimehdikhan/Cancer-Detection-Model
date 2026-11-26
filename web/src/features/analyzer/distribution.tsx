@@ -54,7 +54,7 @@ export function Distribution({ entries, predictions }: { entries: Entry[]; predi
 
   return (
     <div className="@container">
-      <div className="mb-3 flex items-baseline justify-between gap-3">
+      <div className="mb-3.5 flex items-baseline justify-between gap-3">
         <h3 id="distribution-title" className="eyebrow">
           All seven types
         </h3>
