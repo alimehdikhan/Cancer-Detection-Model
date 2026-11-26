@@ -1,12 +1,11 @@
 import type * as React from 'react'
 
-import { DotPattern } from '@/components/magic/dot-pattern'
 import { cn } from '@/lib/utils'
 
 import { Container, Eyebrow } from './primitives'
 
 export interface PageHeroProps {
-  /** Mono pill above the title. */
+  /** Quiet label above the title. */
   eyebrow: React.ReactNode
   /** The page's single h1. */
   title: React.ReactNode
@@ -21,22 +20,12 @@ export interface PageHeroProps {
 const delay = (ms: number): React.CSSProperties => ({ animationDelay: `${ms}ms` })
 
 /**
- * Header band shared by the secondary pages: dot grid fading from the top, a faint violet glow,
- * eyebrow pill, display h1 and lead. Elements rise in once (instant under reduced motion).
+ * Header band shared by the secondary pages: a quiet label, the display-serif h1 and a lead, on
+ * the plain canvas. Elements rise in once (instant under reduced motion).
  */
 export function PageHero({ eyebrow, title, description, children, aside, className }: PageHeroProps) {
   return (
-    <section
-      aria-labelledby="page-title"
-      className={cn('relative isolate overflow-hidden border-b border-line', className)}
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <DotPattern
-          fade={false}
-          className="text-line-strong/80 [mask-image:radial-gradient(ellipse_80%_70%_at_30%_0%,black_10%,transparent_75%)]"
-        />
-        <div className="absolute -top-56 left-[8%] h-[28rem] w-[44rem] max-w-[140%] rounded-full bg-glow opacity-80 blur-3xl" />
-      </div>
+    <section aria-labelledby="page-title" className={cn('relative isolate border-b border-line', className)}>
       <Container
         className={cn(
           'grid gap-12 pt-16 pb-14 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20',
