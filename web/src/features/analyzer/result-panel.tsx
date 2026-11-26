@@ -24,17 +24,17 @@ const LEGEND = [
 /** Before any photo: what the panel will show, and the seven entries, unranked. */
 function IdleBody({ entries, paused }: { entries: Entry[]; paused: boolean }) {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-7">
       <div>
-        <h3 className="text-base font-semibold text-fg">{paused ? 'Analysis is paused' : 'No photo yet'}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-fg-2">
+        <h3 className="font-serif text-[1.625rem] leading-tight font-[420] tracking-[-0.012em] text-fg">{paused ? 'Analysis is paused' : 'No photo yet'}</h3>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-2">
           {paused
             ? 'Analysis is unavailable until the model service is back. The seven entries it chooses between are listed below.'
             : "When you add a photo, the model gives each of these seven entries a calibrated probability and ranks them. You'll also see how concerned to be and what to do next."}
         </p>
       </div>
       <div>
-        <h3 id="entries-title" className="eyebrow mb-2">
+        <h3 id="entries-title" className="eyebrow mb-2.5">
           The seven entries
         </h3>
         <ol aria-labelledby="entries-title" className="flex flex-col">
@@ -43,7 +43,7 @@ function IdleBody({ entries, paused }: { entries: Entry[]; paused: boolean }) {
             return (
               <li
                 key={entry.code}
-                className="grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-line py-2 last:border-b-0"
+                className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-line py-2.5 last:border-b-0"
               >
                 <span className="sr-only">
                   {entry.name}, {CATEGORY_LABEL[entry.category]}, no reading yet
@@ -51,7 +51,7 @@ function IdleBody({ entries, paused }: { entries: Entry[]; paused: boolean }) {
                 <span aria-hidden="true">
                   <CodeChip className={cn(style.soft, style.text, 'border-transparent')}>{entry.code}</CodeChip>
                 </span>
-                <span aria-hidden="true" className="truncate text-sm text-fg-2">
+                <span aria-hidden="true" className="truncate text-sm text-fg">
                   {entry.name}
                 </span>
                 <span aria-hidden="true" className="font-mono text-xs text-fg-3">
@@ -61,7 +61,7 @@ function IdleBody({ entries, paused }: { entries: Entry[]; paused: boolean }) {
             )
           })}
         </ol>
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-3">
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-fg-3">
           {LEGEND.map(({ category, text }) => (
             <li key={category} className="flex items-center gap-1.5">
               <span aria-hidden="true" className={cn('size-1.5 rounded-full', CATEGORY_STYLE[category].dot)} />
@@ -81,10 +81,10 @@ const SKELETON_WIDTHS = ['72%', '48%', '36%', '28%', '20%', '14%', '9%']
 /** While the model reads: where the result will land, plus Cancel. */
 function ReadingBody({ plate, onCancel }: { plate: SessionPlate; onCancel: () => void }) {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="flex items-center gap-2.5 text-sm font-medium text-fg">
+          <p className="flex items-center gap-2.5 text-[0.9375rem] font-medium text-fg">
             <span aria-hidden="true" className="relative flex size-2">
               <span className="absolute inset-0 animate-pulse-dot rounded-full bg-brand" />
             </span>
@@ -133,12 +133,12 @@ function ErrorBody({ plate, onRetry, onNewPhoto }: { plate: SessionPlate; onRetr
   const canRetry = !NO_RETRY.has(kind)
   return (
     <div role="alert" className="flex flex-col items-start gap-3">
-      <span className="inline-flex size-10 items-center justify-center rounded-[10px] bg-caution-soft text-caution-text">
+      <span className="inline-flex size-11 items-center justify-center rounded-xl bg-caution-soft text-caution-text">
         <Icon className="size-[18px]" aria-hidden="true" />
       </span>
       <div>
         <p className="eyebrow">Fig. {plate.figure} wasn't read</p>
-        <h3 className="mt-1.5 text-base font-semibold text-fg">{ERROR_TITLE[kind]}</h3>
+        <h3 className="mt-2 font-serif text-[1.5rem] leading-tight font-[420] tracking-[-0.012em] text-fg">{ERROR_TITLE[kind]}</h3>
         <p className="mt-1 text-sm leading-relaxed text-fg-2">{plate.error?.message}</p>
       </div>
       <div className="flex flex-wrap gap-2 pt-1">
@@ -189,7 +189,7 @@ export function ResultPanel({
   else if (active.result) {
     const result = active.result
     body = (
-      <div key={active.figure} className="flex flex-col gap-5">
+      <div key={active.figure} className="stagger-rise flex flex-col gap-6">
         <RiskBanner risk={result.risk} />
         <TopFinding result={result} />
         {active.sample ? <GroundTruth sample={active.sample} result={result} entries={entries} /> : null}
@@ -197,7 +197,7 @@ export function ResultPanel({
         <Distribution entries={entries} predictions={result.predictions} />
         <AboutType result={result} entries={entries} />
         <NextSteps result={result} />
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
           <ResultMeta plate={active} result={result} ttaViews={ttaViews} />
           <Button variant="outline" onClick={onNewPhoto} data-analyze-focus="" className="max-lg:hidden">
             <Plus aria-hidden="true" />
@@ -212,19 +212,19 @@ export function ResultPanel({
     <section
       id="analyze-result"
       aria-labelledby="result-title"
-      className={cn('scroll-mt-20 rounded-2xl border border-line bg-surface', className)}
+      className={cn('scroll-mt-24 overflow-hidden rounded-[20px] border border-line bg-surface shadow-sm dark:shadow-[inset_0_1px_0_0_var(--highlight),0_24px_60px_-32px_oklch(0_0_0/0.8)]', className)}
     >
-      <div className="flex h-12 items-center justify-between gap-3 border-b border-line px-4 sm:px-5">
-        <h2 id="result-title" className="eyebrow text-fg-2">
+      <div className="flex h-14 items-center justify-between gap-3 border-b border-line px-5 sm:px-7">
+        <h2 id="result-title" className="text-[0.9375rem] font-medium text-fg">
           Result
         </h2>
-        <p className="truncate font-mono text-[0.6875rem] tracking-[0.06em] text-fg-3 uppercase">
+        <p className="truncate font-mono text-[0.75rem] text-fg-3">
           {active ? `Fig. ${active.figure}` : paused ? 'Paused' : 'Waiting for a photo'}
         </p>
       </div>
-      <div className="p-4 sm:p-5">{body}</div>
-      <p className="flex items-start gap-2 border-t border-line px-4 py-3 text-xs leading-relaxed text-fg-3 sm:px-5">
-        <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
+      <div className="p-5 sm:p-7">{body}</div>
+      <p className="flex items-start gap-2.5 border-t border-line bg-surface-2/40 px-5 py-4 text-xs leading-relaxed text-fg-3 sm:px-7">
+        <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
         <span>{DISCLAIMER} Dermsight is an educational tool, not a medical device.</span>
       </p>
     </section>
