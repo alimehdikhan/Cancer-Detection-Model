@@ -125,16 +125,16 @@ export function MetricGrid({ metrics, pending = false }: { metrics: Metrics | nu
   return (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Test-set metrics">
       {defs.map((def) => (
-        <SpotlightCard as="li" key={def.key} className={cn('flex flex-col gap-3 p-5', pending && 'bg-surface/60')}>
+        <SpotlightCard as="li" key={def.key} className={cn('flex flex-col gap-3 p-6', pending && 'bg-surface/60')}>
           <div className="flex items-center justify-between gap-3">
-            <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-fg-3 uppercase">{def.label}</p>
+            <p className="text-xs font-medium text-fg-3">{def.label}</p>
             {pending ? (
-              <span className="rounded-full border border-line px-1.5 py-px font-mono text-[0.625rem] tracking-[0.06em] text-fg-3 uppercase">
+              <span className="rounded-full border border-line px-1.5 py-px text-xs text-fg-3">
                 Pending
               </span>
             ) : null}
           </div>
-          <p className="text-[2.125rem] leading-none font-semibold tracking-[-0.035em] text-fg tabular">
+          <p className="font-serif text-[2.5rem] leading-none font-[400] tracking-[-0.02em] text-fg tabular">
             <MetricValue def={def} />
           </p>
           <p className="text-sm leading-relaxed text-pretty text-fg-2">{def.meaning}</p>
@@ -157,7 +157,7 @@ export function NotTrainedNotice({ dev }: { dev: boolean }) {
           <FlaskConical className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <p className="inline-flex rounded-full bg-caution-soft px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.08em] text-caution-text uppercase">
+          <p className="inline-flex rounded-full bg-caution-soft px-2.5 py-0.5 font-mono text-[0.75rem] text-caution-text">
             Not evaluated
           </p>
           <h3 className="mt-3 text-h3 text-balance text-fg">
