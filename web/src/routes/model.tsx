@@ -30,7 +30,7 @@ export default function ModelRoute() {
     <>
       <PageHero
         eyebrow="Model card"
-        title="What is running, and how well it reads."
+        title="What is running, and how well it reads"
         description="Every fact and figure on this page comes live from the model service. Scores are measured once, on held-out photos the model never saw in training. Nothing here is estimated or filled in."
         aside={<SpecPanel />}
       >
@@ -51,7 +51,7 @@ export default function ModelRoute() {
         </div>
       </PageHero>
 
-      <Section aria-labelledby="metrics-title" spacing="default">
+      <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="metrics-title" spacing="default">
         <div className="flex flex-col gap-10">
           <SectionHeader
             eyebrow="Evaluation"
@@ -83,7 +83,7 @@ export default function ModelRoute() {
         </div>
       </Section>
 
-      <Section aria-labelledby="per-class-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="per-class-title" bordered>
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader
@@ -103,7 +103,7 @@ export default function ModelRoute() {
       </Section>
 
       {malignant || ece != null ? (
-        <Section aria-labelledby="screening-title" bordered>
+        <Section className="py-20 sm:py-24 lg:py-32" aria-labelledby="screening-title" bordered>
           <div className="flex flex-col gap-10">
             <SectionHeader
               eyebrow="Screening and calibration"
@@ -111,7 +111,7 @@ export default function ModelRoute() {
               titleId="screening-title"
               description="Two views that matter more than accuracy: how often a cancerous or precancerous spot gets flagged, and whether a stated confidence means what it says."
             />
-            <Reveal className="grid gap-4 lg:grid-cols-2">
+            <Reveal className="grid gap-6 lg:grid-cols-2">
               {malignant ? <ScreeningCard malignant={malignant} /> : null}
               {ece != null ? <CalibrationCard ece={ece} /> : null}
             </Reveal>
@@ -119,7 +119,7 @@ export default function ModelRoute() {
         </Section>
       ) : null}
 
-      <Section id="limits" aria-labelledby="limits-title" bordered>
+      <Section className="py-20 sm:py-24 lg:py-32" id="limits" aria-labelledby="limits-title" bordered>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
             <SectionHeader
