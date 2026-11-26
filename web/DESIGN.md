@@ -1,9 +1,13 @@
 # Dermsight design system: Precision
 
-A calm, exact interface in the spirit of Linear, Vercel and Raycast: neutral surfaces, hairline
-borders, one violet accent, Geist type, and motion that explains rather than decorates. The
-subject is medical and the visitor may be anxious, so the interface never shouts, never uses
-red for errors, and never shows a number the API did not send.
+A calm, exact interface set like a dermatology atlas: neutral surfaces, hairline borders, one
+violet accent (the colour of a histology stain), a display serif for headlines, figure captions
+under images, and motion that explains rather than decorates. The subject is medical and the
+visitor may be anxious, so the interface never shouts, never uses red for errors, and never
+shows a number the API did not send.
+
+Character: calm, exact, candid. The richness goes into two places only, the dermoscopy image
+(shown as an atlas plate) and the probability ranking; the chrome around them stays quiet.
 
 Source of truth: `src/index.css` (tokens and utilities), `src/components/ui` (shadcn/ui,
 written by hand on Radix), `src/components/magic` (animated pieces) and
@@ -28,18 +32,35 @@ Rules: red (`mal`) only ever means "malignant class"; errors use caution. Green 
 nothing reads as "all clear". Risk banners use the category soft fills (high: mal, moderate:
 pre, low: ben) and always carry a text label, never colour alone.
 
-Radius: 10px controls (`rounded-[10px]`), 14px cards (`rounded-xl`), 20px hero panels
-(`rounded-2xl`), pills (`rounded-full`). Elevation comes from hairlines and surface steps, not
-shadows.
+Radius: 8px small controls (`rounded-lg`), 10px buttons, 12px photo wells and inner panels,
+14px cards (`rounded-xl`), 20px framed panels (`rounded-2xl` / `rounded-[20px]`). Nested radii
+add up: inner = outer − padding (the analyser frame is 20px with 8px padding, so its photo
+well is 12px). Pills are kept for category badges only. Elevation comes from hairlines and
+surface steps; light mode adds small neutral shadows, dark mode an inner top highlight.
+
+No glows, colour washes, dot grids, gradient text or cursor-following lights. A gradient is
+allowed only as a tone shift inside one neutral.
 
 ## Type
 
-Geist Variable for text and Geist Mono Variable for codes, labels and numbers, both
-self-hosted through Fontsource; only the two latin files are preloaded.
+Three families, all self-hosted through Fontsource; the three latin files are preloaded.
 
-- `text-display` (hero h1), `text-h2`, `text-h3`: the heading scale, with tight tracking.
-- `eyebrow`: mono, 0.75rem, uppercase, tracking 0.08em, `text-fg-3`.
+- **Newsreader Variable** (`font-serif`, optical sizing on) for page and section headlines,
+  the wordmark, result names and key figures (percentages, metrics). Weight 400 to 420, never
+  for labels or buttons.
+- **Inter Variable** (San Francisco on Apple devices) for everything else, weights 400 to 550.
+- **Geist Mono** for codes, versions and figure captions.
+
+Utilities:
+
+- `text-display` (page h1), `text-h2` (section h2): Newsreader, tight tracking. `text-h3`: sans 550.
+- `eyebrow`: sentence case, 14px, weight 500, `text-fg-3`. No uppercase tracked labels anywhere.
+- `caption`: mono 12px, `text-fg-3`, tabular, for atlas captions such as "Fig. 1 · Dermoscopy,
+  ISIC Archive". This is the signature detail: every plate (hero, types gallery, viewer, result)
+  carries a figure number, and nothing else uses the pattern.
 - `tabular`: tabular figures for every metric, probability and timing.
+- Headlines, labels and buttons end without a period; diagnosis codes are written the way the
+  dataset writes them (`mel`, `akiec`).
 - One h1 per page; sections pair `aria-labelledby` with their h2 id.
 
 ## Components
@@ -48,9 +69,9 @@ self-hosted through Fontsource; only the two latin files are preloaded.
   caution colours), Badge (category and caution variants), Card, Tabs, Accordion, Tooltip,
   Hint (a CSS-only tooltip for the eager landing route), Separator, Skeleton, ToggleGroup,
   DropdownMenu and Popover (both forced non-modal).
-- `magic/`: BorderBeam (only while analysing), NumberTicker (screen readers get the final
-  value), DotPattern, SpotlightCard, BentoGrid, AnimatedBeam (the pipeline diagrams),
-  AnimatedGradientText (the hero only), Reveal.
+- `magic/`: NumberTicker (the confidence tween; screen readers get the final value),
+  SpotlightCard (now the plain standard card, name kept for callers), BentoGrid, AnimatedBeam
+  (a still dashed leader line in the pipeline diagrams; it no longer animates), Reveal.
 - `layout/`: SiteHeader (sticky, 64px), DevModelBanner, SiteFooter, SkipLink, StatusPill,
   Container, Section, SectionHeader, Eyebrow,
   CodeChip, PageHero, IconTile and `usePageTitle` ("Page · Dermsight").
@@ -59,8 +80,9 @@ self-hosted through Fontsource; only the two latin files are preloaded.
 
 `motion` runs in `<LazyMotion strict>` with its features in a lazy chunk, so components use
 `motion/react-m` only. `MotionConfig reducedMotion="user"` is set at the root, and every CSS
-animation (`animate-scan`, `animate-pulse-dot`, `animate-shimmer`, `animate-gradient-pan`,
-`animate-rise`, `bar-fill`, `reveal`) stops under `prefers-reduced-motion`. The standard
+animation (`animate-scan`, `animate-pulse-dot`, `animate-shimmer`, `animate-rise`, `bar-fill`,
+`reveal`) stops under `prefers-reduced-motion`. Nothing loops unless it reports a live state
+(connecting, reading, loading). The standard
 easing is `ease-out-quint`, `cubic-bezier(0.22, 1, 0.36, 1)`. Motion is used for state
 changes (analysing, a result arriving, bars filling, a list re-sorting) and for one entrance
 per element, never as a loop competing with content.
