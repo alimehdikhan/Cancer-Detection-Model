@@ -53,7 +53,7 @@ export function StatusPill({ className, align = 'center' }: { className?: string
       <button
         type="button"
         aria-describedby={id}
-        className="inline-flex h-8 items-center gap-2 rounded-full border border-line bg-surface/60 px-3 font-mono text-[0.6875rem] tracking-[0.06em] text-fg-2 uppercase transition-colors hover:border-line-strong hover:text-fg"
+        className="inline-flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs font-medium text-fg-2 transition-[color,background-color] duration-150 ease-snappy hover:bg-surface-2 hover:text-fg"
       >
         <StatusDot status={status} />
         <span>
