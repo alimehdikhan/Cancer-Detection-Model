@@ -13,14 +13,15 @@ web
 ## Stack
 
 delegated: React 19 + TypeScript + Vite + Tailwind CSS v4, with shadcn/ui components on Radix,
-React Router (lazy routes), `motion` for animation and the Geist typeface. Built to static files
+React Router (lazy routes), `motion` for animation, Newsreader for headlines and Inter for text. Built to static files
 and served by nginx, which also proxies `/api` to the FastAPI inference service. Chosen by the
 owner's build plan for a static, cache-friendly frontend.
 
 ## Design Direction
 
 "Precision": a calm, exact interface in the spirit of Linear, Vercel and Raycast. Neutral
-surfaces, hairline borders, one violet accent, Geist and Geist Mono, light and dark themes, and
+surfaces, hairline borders, one violet accent, a Newsreader display serif set like a dermatology
+atlas, Inter and Geist Mono, light and dark themes, and
 restrained motion with reduced-motion fallbacks. Tokens, components and rules are in
 `DESIGN.md`.
 
