@@ -107,13 +107,13 @@ export function CalibrationCard({ ece }: { ece: number }) {
           <polyline points={points} fill="none" stroke="var(--brand)" strokeWidth="1.5" strokeDasharray="3 3" />
         </svg>
         <div className="min-w-0">
-          <p className="text-[2.125rem] leading-none font-semibold tracking-[-0.035em] text-fg tabular">
+          <p className="font-serif text-[2.5rem] leading-none font-[400] tracking-[-0.02em] text-fg tabular">
             <span aria-hidden="true">
               <NumberTicker value={ece} duration={1100} format={(n) => n.toFixed(3)} />
             </span>
             <span className="sr-only">{decimal(ece)}</span>
           </p>
-          <p className="mt-1 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-3 uppercase">
+          <p className="mt-1 text-xs font-medium text-fg-3">
             Expected calibration error
           </p>
         </div>
